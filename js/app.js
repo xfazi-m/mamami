@@ -54,6 +54,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Mobilne menu hamburgerowe + akordeony podstron
+  const mobileToggle = document.getElementById('mobileMenuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  const setMobileMenuOpen = (open) => {
+    if (!mobileToggle || !mobileMenu) return;
+    mobileMenu.classList.toggle('is-open', open);
+    mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileToggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+    mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  };
+
+  if (mobileToggle && mobileMenu) {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !mobileMenu.classList.contains('is-open');
+      setMobileMenuOpen(willOpen);
+    });
+
+    mobileMenu.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+
+    mobileMenu.querySelectorAll('[data-mobile-accordion]').forEach((group) => {
+      const btn = group.querySelector(':scope > button');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const willOpen = !group.classList.contains('is-open');
+        group.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+
+    document.addEventListener('click', () => setMobileMenuOpen(false));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980) setMobileMenuOpen(false);
+    });
+  }
+
   // Scroll-Triggered Reveal System
   const revealEls = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {

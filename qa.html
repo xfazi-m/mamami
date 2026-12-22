@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="css/reset.css" />
   <link rel="stylesheet" href="css/tokens.css?v=5" />
   <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/navbar.css?v=16" />
-  <link rel="stylesheet" href="css/proposals.css?v=10" />
-  <link rel="stylesheet" href="css/qa.css?v=5" />
+  <link rel="stylesheet" href="css/navbar.css?v=18" />
+  <link rel="stylesheet" href="css/proposals.css?v=11" />
+  <link rel="stylesheet" href="css/qa.css?v=6" />
   <link rel="stylesheet" href="css/footer.css?v=2" />
 </head>
 <body>
@@ -129,7 +129,102 @@
         <div class="navbar__actions">
           <a href="index.html#logowanie" class="btn-ghost">Zaloguj się</a>
           <a href="index.html#rejestracja" class="btn-primary magnetic">Rejestracja</a>
+          <button
+            type="button"
+            class="navbar__hamburger"
+            id="mobileMenuToggle"
+            aria-label="Otwórz menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+          </button>
         </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-menu__nav" aria-label="Menu mobilne">
+        <a href="index.html#o-nas" class="mobile-menu__link">O nas</a>
+
+        <div class="mobile-menu__group" data-mobile-accordion>
+          <button type="button" class="mobile-menu__trigger" aria-expanded="false">
+            <span>Oferta</span>
+            <svg class="mobile-menu__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+          <div class="mobile-menu__panel">
+            <div class="mobile-menu__panel-inner">
+              <div class="mobile-menu__subgroup" data-mobile-accordion>
+                <button type="button" class="mobile-menu__subtrigger" aria-expanded="false">
+                  <span>Zajęcia regularne</span>
+                  <svg class="mobile-menu__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+                <div class="mobile-menu__panel">
+                  <div class="mobile-menu__panel-inner">
+                    <a href="index.html#zajecia-taneczne" class="mobile-menu__sublink">Zajęcia taneczne</a>
+                    <a href="index.html#zajecia-fitnessowe" class="mobile-menu__sublink">Zajęcia fitnessowe</a>
+                    <a href="index.html#zajecia-grupowe-dzieci-mlodziez" class="mobile-menu__sublink">Zajęcia grupowe dla dzieci i młodzieży</a>
+                    <a href="index.html#zajecia-kobiety-niepelnosprawnosci-16" class="mobile-menu__sublink">Zajęcia dla kobiet z niepełnosprawnościami 16+</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mobile-menu__subgroup" data-mobile-accordion>
+                <button type="button" class="mobile-menu__subtrigger" aria-expanded="false">
+                  <span>Zajęcia specjalne</span>
+                  <svg class="mobile-menu__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+                <div class="mobile-menu__panel">
+                  <div class="mobile-menu__panel-inner">
+                    <a href="index.html#kregi-kobiet" class="mobile-menu__sublink">Kręgi kobiet</a>
+                    <a href="index.html#warsztaty-taneczne" class="mobile-menu__sublink">Warsztaty taneczne</a>
+                    <a href="index.html#warsztaty-fitness" class="mobile-menu__sublink">Warsztaty fitness</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mobile-menu__subgroup" data-mobile-accordion>
+                <button type="button" class="mobile-menu__subtrigger" aria-expanded="false">
+                  <span>Terapia indywidualna</span>
+                  <svg class="mobile-menu__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+                <div class="mobile-menu__panel">
+                  <div class="mobile-menu__panel-inner">
+                    <a href="index.html#trening-sluchowy" class="mobile-menu__sublink">Trening słuchowy</a>
+                    <a href="index.html#konsultacja-psychologiczna" class="mobile-menu__sublink">Konsultacja psychologiczna</a>
+                    <a href="index.html#terapia-psychologiczna" class="mobile-menu__sublink">Terapia psychologiczna</a>
+                  </div>
+                </div>
+              </div>
+
+              <a href="index.html#grafik" class="mobile-menu__sublink mobile-menu__sublink--top">Grafik</a>
+              <a href="index.html#cennik" class="mobile-menu__sublink mobile-menu__sublink--top">Cennik</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="index.html#galeria" class="mobile-menu__link">Galeria</a>
+        <a href="index.html#aktualnosci" class="mobile-menu__link">Aktualności</a>
+        <a href="index.html#dokumenty" class="mobile-menu__link">Dokumenty</a>
+        <a href="index.html#koszyk-inspiracji" class="mobile-menu__link">Koszyk inspiracji</a>
+        <a href="index.html#przy-kawce" class="mobile-menu__link">Przy kawce</a>
+        <a href="qa.html" class="mobile-menu__link is-active" aria-current="page">Q&amp;A</a>
+        <a href="index.html#kontakt" class="mobile-menu__link">Kontakt</a>
+      </nav>
+
+      <div class="mobile-menu__actions">
+        <a href="index.html#logowanie" class="btn-ghost">Zaloguj się</a>
+        <a href="index.html#rejestracja" class="btn-primary">Rejestracja</a>
       </div>
     </div>
   </header>
@@ -137,11 +232,14 @@
   <main class="qa-page">
     <!-- Tło z akwarelowymi listkami -->
     <div class="qa-ivy" aria-hidden="true">
-      <img
-        src="assets/images/hero/watercolor-frame.jpg"
-        alt=""
-        class="qa-ivy__img"
-      />
+      <picture class="qa-ivy__picture">
+        <source media="(max-width: 980px)" srcset="assets/images/hero/watercolor-frame-mobile.jpg" />
+        <img
+          src="assets/images/hero/watercolor-frame.jpg"
+          alt=""
+          class="qa-ivy__img"
+        />
+      </picture>
     </div>
 
     <div class="qa-container">

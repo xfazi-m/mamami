@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="gallery">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q&amp;A — Pracownia Mamami</title>
+
+  <!-- Adobe Typekit + Lora (spójna typografia z całą stroną) -->
+  <link rel="stylesheet" href="https://use.typekit.net/def1acs.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css?v=5" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/navbar.css?v=16" />
+  <link rel="stylesheet" href="css/proposals.css?v=10" />
+  <link rel="stylesheet" href="css/qa.css?v=5" />
+  <link rel="stylesheet" href="css/footer.css?v=2" />
+</head>
+<body>
+  <!-- SVG Optical Refraction Filter for Apple Liquid Glass -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-refraction" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Soft Pastel Ambient Background Aura -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+  </div>
+
+  <!-- ====================================================================
+       Centered-Logo Navbar
+       ==================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__bar navbar__bar--centered">
+      <nav class="navbar__links navbar__links--left" aria-label="Nawigacja lewa">
+        <a href="index.html#o-nas" class="navbar__link">O nas</a>
+
+        <div class="nav-dropdown" data-dropdown>
+          <button type="button" class="navbar__link nav-dropdown__trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Oferta</span>
+            <svg class="nav-dropdown__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+          <div class="nav-dropdown__menu" role="menu">
+            <div class="nav-submenu" data-submenu>
+              <a href="index.html#zajecia-regularne" class="nav-dropdown__item nav-submenu__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                <span>Zajęcia regularne</span>
+                <svg class="nav-submenu__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" />
+                </svg>
+              </a>
+              <div class="nav-submenu__menu" role="menu">
+                <a href="index.html#zajecia-taneczne" class="nav-dropdown__item" role="menuitem">Zajęcia taneczne</a>
+                <a href="index.html#zajecia-fitnessowe" class="nav-dropdown__item" role="menuitem">Zajęcia fitnessowe</a>
+                <a href="index.html#zajecia-grupowe-dzieci-mlodziez" class="nav-dropdown__item" role="menuitem">Zajęcia grupowe dla dzieci i młodzieży</a>
+                <a href="index.html#zajecia-kobiety-niepelnosprawnosci-16" class="nav-dropdown__item" role="menuitem">Zajęcia dla kobiet z niepełnosprawnościami 16+</a>
+              </div>
+            </div>
+
+            <div class="nav-submenu" data-submenu>
+              <a href="index.html#zajecia-specjalne" class="nav-dropdown__item nav-submenu__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                <span>Zajęcia specjalne</span>
+                <svg class="nav-submenu__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" />
+                </svg>
+              </a>
+              <div class="nav-submenu__menu" role="menu">
+                <a href="index.html#kregi-kobiet" class="nav-dropdown__item" role="menuitem">Kręgi kobiet</a>
+                <a href="index.html#warsztaty-taneczne" class="nav-dropdown__item" role="menuitem">Warsztaty taneczne</a>
+                <a href="index.html#warsztaty-fitness" class="nav-dropdown__item" role="menuitem">Warsztaty fitness</a>
+              </div>
+            </div>
+
+            <div class="nav-submenu" data-submenu>
+              <a href="index.html#terapia-indywidualna" class="nav-dropdown__item nav-submenu__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                <span>Terapia indywidualna</span>
+                <svg class="nav-submenu__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" />
+                </svg>
+              </a>
+              <div class="nav-submenu__menu" role="menu">
+                <a href="index.html#trening-sluchowy" class="nav-dropdown__item" role="menuitem">Trening słuchowy</a>
+                <a href="index.html#konsultacja-psychologiczna" class="nav-dropdown__item" role="menuitem">Konsultacja psychologiczna</a>
+                <a href="index.html#terapia-psychologiczna" class="nav-dropdown__item" role="menuitem">Terapia psychologiczna</a>
+              </div>
+            </div>
+
+            <a href="index.html#grafik" class="nav-dropdown__item" role="menuitem">Grafik</a>
+            <a href="index.html#cennik" class="nav-dropdown__item" role="menuitem">Cennik</a>
+          </div>
+        </div>
+
+        <a href="index.html#galeria" class="navbar__link">Galeria</a>
+        <a href="index.html#aktualnosci" class="navbar__link">Aktualności</a>
+        <a href="index.html#dokumenty" class="navbar__link">Dokumenty</a>
+      </nav>
+
+      <a href="index.html" class="navbar__brand" aria-label="Pracownia Mamami — Strona główna">
+        <img
+          src="assets/images/brand/logo-mamami-tree.svg"
+          alt="Logo Pracownia Mamami"
+          class="navbar__logo-img"
+        />
+      </a>
+
+      <div class="navbar__right-group">
+        <nav class="navbar__links navbar__links--right" aria-label="Nawigacja prawa">
+          <a href="index.html#koszyk-inspiracji" class="navbar__link">Koszyk inspiracji</a>
+          <a href="index.html#przy-kawce" class="navbar__link">Przy kawce</a>
+          <a href="qa.html" class="navbar__link is-active" aria-current="page">Q&amp;A</a>
+          <a href="index.html#kontakt" class="navbar__link">Kontakt</a>
+        </nav>
+
+        <div class="navbar__actions">
+          <a href="index.html#logowanie" class="btn-ghost">Zaloguj się</a>
+          <a href="index.html#rejestracja" class="btn-primary magnetic">Rejestracja</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="qa-page">
+    <!-- Tło z akwarelowymi listkami -->
+    <div class="qa-ivy" aria-hidden="true">
+      <img
+        src="assets/images/hero/watercolor-frame.jpg"
+        alt=""
+        class="qa-ivy__img"
+      />
+    </div>
+
+    <div class="qa-container">
+      <header class="qa-header">
+        <h1 class="qa-header__title">Najczęściej zadawane pytania</h1>
+        <p class="qa-header__lead">
+          Kliknij wybrane pytanie, aby rozwinąć odpowiedź.
+        </p>
+      </header>
+
+      <section class="qa-grid" aria-label="Pytania i odpowiedzi">
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Czy muszę mieć doświadczenie w tańcu?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Nie — zajęcia w Mamami są tworzone tak, aby każda kobieta mogła wejść w ruch we własnym tempie, bez porównywania się i presji.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Czy podczas zajęć są robione nagrania?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Nigdy. W naszej przestrzeni obowiązuje zasada pełnej prywatności: bez kamer, bez telefonów i bez publikowania wizerunku uczestniczek.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Jak ubrać się na pierwsze zajęcia?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Wystarczy wygodny strój niekrępujący ruchów, czysta para obuwia zamiennego lub skarpetki oraz butelka wody.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Jak liczne są grupy w pracowni?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Pracujemy wyłącznie w kameralnych grupach, żeby każda uczestniczka miała przestrzeń do ruchu, swobodę i uważność prowadzącej.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Czy mogę przyjść na zajęcia próbne?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Tak, możesz zapisać się na pojedyncze pierwsze spotkanie, poczuć atmosferę miejsca i dopiero potem zdecydować o regularnym udziale.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Czym różnią się zajęcia regularne od specjalnych?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Zajęcia regularne odbywają się co tydzień w stałym rytmie, natomiast zajęcia specjalne to tematyczne kręgi kobiet oraz warsztaty.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Jak wyglądają zajęcia dla kobiet 16+ z niepełnosprawnościami?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Program dostosowujemy indywidualnie do możliwości i potrzeb uczestniczek — skupiamy się na bezpiecznym ruchu i budowaniu sprawczości.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Czy prowadzicie zajęcia dla dzieci i młodzieży?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Tak, mamy zajęcia grupowe dla dzieci i młodzieży nastawione na naturalny ruch, koordynację, rytm oraz dobrą zabawę bez rywalizacji.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Na czym polega konsultacja i terapia psychologiczna?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                To indywidualne spotkania w spokojnym gabinecie — konsultacja pomaga nazwać potrzeby, a terapia daje stałą przestrzeń wsparcia.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Dla kogo przeznaczony jest trening słuchowy?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Trening słuchowy wspiera koncentrację, regulację układu nerwowego i przetwarzanie bodźców — poprzedza go krótka rozmowa wstępna.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Co zrobić, jeśli nie mogę przyjść na zajęcia?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Wystarczy zgłosić nieobecność z odpowiednim wyprzedzeniem przed startem zajęć, aby zwolnić miejsce dla innej osoby i przenieść wejście.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item" data-qa-item>
+          <button type="button" class="qa-trigger" aria-expanded="false">
+            <span class="qa-trigger__text">Jak mogę zapisać się i wybrać grupę?</span>
+            <span class="qa-icon" aria-hidden="true">
+              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
+              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
+            </span>
+          </button>
+          <div class="qa-panel">
+            <div class="qa-panel__inner">
+              <p class="qa-answer">
+                Możesz zarejestrować się przez stronę lub napisać do nas przez zakładkę Kontakt — chętnie podpowiemy grupę dopasowaną do Twoich potrzeb.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ====================================================================
+       Stopka (oddzielona delikatnym ciepłym odcieniem #fafaf7)
+       ==================================================================== -->
+  <footer class="site-footer" aria-label="Stopka strony">
+    <div class="site-footer__inner">
+      <div class="site-footer__top">
+        <div class="site-footer__brand-wrap">
+          <a href="index.html" class="site-footer__brand" aria-label="Pracownia Mamami — Strona główna">
+            <img src="assets/images/brand/logo-mamami-tree.svg" alt="Logo Pracownia Mamami" class="site-footer__logo" />
+            <div class="site-footer__brand-text">
+              <span class="site-footer__name">Mamami</span>
+              <span class="site-footer__subname">Centrum Terapii Tańca i Ruchu</span>
+            </div>
+          </a>
+          <p class="site-footer__desc">
+            Kameralne zajęcia taneczne, ruch i wsparcie psychologiczne w miejscu stworzonym dla kobiet. Bez kamer i bez oceniania.
+          </p>
+        </div>
+
+        <div>
+          <ul class="site-footer__list">
+            <li><a href="index.html#o-nas" class="site-footer__link">O nas</a></li>
+            <li><a href="index.html#galeria" class="site-footer__link">Galeria</a></li>
+            <li><a href="index.html#aktualnosci" class="site-footer__link">Aktualności</a></li>
+            <li><a href="index.html#dokumenty" class="site-footer__link">Dokumenty</a></li>
+            <li><a href="index.html#koszyk-inspiracji" class="site-footer__link">Koszyk inspiracji</a></li>
+            <li><a href="index.html#przy-kawce" class="site-footer__link">Przy kawce</a></li>
+            <li><a href="qa.html" class="site-footer__link">Q&amp;A</a></li>
+            <li><a href="index.html#kontakt" class="site-footer__link">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <ul class="site-footer__list site-footer__list--two-col">
+            <li><a href="index.html#zajecia-regularne" class="site-footer__link">Zajęcia regularne</a></li>
+            <li><a href="index.html#zajecia-taneczne" class="site-footer__link">Zajęcia taneczne</a></li>
+            <li><a href="index.html#zajecia-fitnessowe" class="site-footer__link">Zajęcia fitnessowe</a></li>
+            <li><a href="index.html#zajecia-grupowe-dzieci-mlodziez" class="site-footer__link">Dla dzieci i młodzieży</a></li>
+            <li><a href="index.html#zajecia-kobiety-niepelnosprawnosci-16" class="site-footer__link">Dla kobiet 16+</a></li>
+            <li><a href="index.html#zajecia-specjalne" class="site-footer__link">Zajęcia specjalne</a></li>
+            <li><a href="index.html#kregi-kobiet" class="site-footer__link">Kręgi kobiet</a></li>
+            <li><a href="index.html#warsztaty-taneczne" class="site-footer__link">Warsztaty taneczne</a></li>
+            <li><a href="index.html#warsztaty-fitness" class="site-footer__link">Warsztaty fitness</a></li>
+            <li><a href="index.html#terapia-indywidualna" class="site-footer__link">Terapia indywidualna</a></li>
+            <li><a href="index.html#trening-sluchowy" class="site-footer__link">Trening słuchowy</a></li>
+            <li><a href="index.html#konsultacja-psychologiczna" class="site-footer__link">Konsultacja psychologiczna</a></li>
+            <li><a href="index.html#terapia-psychologiczna" class="site-footer__link">Terapia psychologiczna</a></li>
+            <li><a href="index.html#grafik" class="site-footer__link">Grafik</a></li>
+            <li><a href="index.html#cennik" class="site-footer__link">Cennik</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <ul class="site-footer__list">
+            <li><a href="index.html#logowanie" class="site-footer__link">Zaloguj się</a></li>
+            <li><a href="index.html#rejestracja" class="site-footer__link">Rejestracja</a></li>
+            <li><a href="mailto:kontakt@mamami.pl" class="site-footer__link">kontakt@mamami.pl</a></li>
+          </ul>
+          <p class="site-footer__meta" style="margin-top: 12px;">Poniedziałek – Piątek<br />9:00 – 20:00</p>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>&copy; 2026 Pracownia Mamami — Centrum Terapii Tańca i Ruchu</span>
+        <div class="site-footer__legal">
+          <a href="index.html#dokumenty">Polityka prywatności</a>
+          <a href="index.html#dokumenty">Regulamin</a>
+          <a href="index.html#dokumenty">Standardy ochrony małoletnich</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/qa.js"></script>
+</body>
+</html>

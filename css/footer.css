@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Pracownia Mamami — Stopka (jasny ciepły odcień oddzielający koniec strony)
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  z-index: 6;
+  background: #fafaf7;
+  border-top: 1px solid rgba(34, 33, 30, 0.08);
+  padding: 58px 24px 32px;
+  color: var(--text-primary);
+}
+
+.site-footer__inner {
+  width: min(1140px, 100%);
+  margin: 0 auto;
+}
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: 1.2fr 0.75fr 1.75fr 0.85fr;
+  gap: 36px 36px;
+  padding-bottom: 42px;
+  border-bottom: 1px solid rgba(34, 33, 30, 0.08);
+}
+
+/* Kolumna z logo i opisem */
+.site-footer__brand-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.site-footer__logo {
+  height: 68px;
+  width: auto;
+  display: block;
+}
+
+.site-footer__brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.site-footer__name {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent-primary);
+}
+
+.site-footer__subname {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.site-footer__desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 4px 0 0;
+  max-width: 280px;
+}
+
+/* Kolumny linków */
+.site-footer__col-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin: 0 0 14px;
+}
+
+.site-footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__list--two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+}
+
+.site-footer__link {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.site-footer__link:hover {
+  color: var(--accent-primary-hover);
+}
+
+.site-footer__meta {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.site-footer__meta + .site-footer__meta {
+  margin-top: 6px;
+}
+
+/* Dolny pasek prawny */
+.site-footer__bottom {
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-footer__legal a {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.site-footer__legal a:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 980px) {
+  .site-footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 44px 18px 28px;
+  }
+
+  .site-footer__top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .site-footer__list--two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

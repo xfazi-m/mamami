@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Pracownia Mamami — Curated Pastel Design Tokens (3 Concepts)
+   ========================================================================== */
+
+:root,
+[data-theme='editorial'] {
+  /* Concept 1: Pastelowy Edytorial (Warm Ivory, Dusty Rose & Champagne) */
+  --bg-page: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f3ece2;
+  --bg-surface-tinted: #f6e9e4;
+  --bg-pill: rgba(255, 255, 255, 0.82);
+  --bg-glass: rgba(255, 252, 248, 0.78);
+
+  --text-primary: #261f1c;
+  --text-secondary: #625650;
+  --text-muted: #8c7f77;
+
+  --accent-primary: #c98676;
+  --accent-primary-hover: #b87464;
+  --accent-soft: #edd6ce;
+  --accent-secondary: #dce4d8;
+  --accent-tertiary: #ede1d1;
+
+  --border-subtle: rgba(38, 31, 28, 0.08);
+  --border-strong: rgba(38, 31, 28, 0.14);
+
+  --shadow-soft: 0 18px 50px rgba(68, 49, 38, 0.07);
+  --shadow-card: 0 24px 60px rgba(68, 49, 38, 0.09);
+  --shadow-float: 0 14px 34px rgba(68, 49, 38, 0.11);
+
+  --font-serif: "wreath", serif;
+  --font-sans: 'Lora', Georgia, serif;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 9999px;
+
+  --container-max: 1240px;
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+[data-theme='gallery'] {
+  /* Concept 2: Miękki Minimalizm & Galeria Ruchu (Pure White + Eucalyptus Sage & Sand) */
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f1f2ec;
+  --bg-surface-tinted: #e8ede6;
+  --bg-pill: rgba(255, 255, 255, 0.84);
+  --bg-glass: rgba(252, 251, 248, 0.8);
+
+  --text-primary: #22211e;
+  --text-secondary: #5c5b55;
+  --text-muted: #88867e;
+
+  --accent-primary: #889e64;
+  --accent-primary-hover: #748a52;
+  --accent-btn-bg: #c5d4a1;
+  --accent-btn-hover: #b4c58c;
+  --accent-soft: #e2ebd0;
+  --accent-secondary: #efe3d5;
+  --accent-tertiary: #f3eae2;
+
+  --border-subtle: rgba(34, 33, 30, 0.08);
+  --border-strong: rgba(34, 33, 30, 0.14);
+
+  --shadow-soft: 0 18px 50px rgba(45, 52, 44, 0.06);
+  --shadow-card: 0 24px 60px rgba(45, 52, 44, 0.08);
+  --shadow-float: 0 14px 34px rgba(45, 52, 44, 0.1);
+}
+
+[data-theme='sanctuary'] {
+  /* Concept 3: Kobiecy Spokój / Asymetryczna Scena (Pearl Blush, Apricot Sand & Lavender Mist) */
+  --bg-page: #fdf8f5;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f6eae2;
+  --bg-surface-tinted: #efe6ee;
+  --bg-pill: rgba(255, 255, 255, 0.82);
+  --bg-glass: rgba(253, 248, 245, 0.8);
+
+  --text-primary: #2a201d;
+  --text-secondary: #665550;
+  --text-muted: #938079;
+
+  --accent-primary: #cf8f7a;
+  --accent-primary-hover: #bc7b66;
+  --accent-soft: #f3dcd3;
+  --accent-secondary: #e8e0ea;
+  --accent-tertiary: #f4e8dc;
+
+  --border-subtle: rgba(42, 32, 29, 0.08);
+  --border-strong: rgba(42, 32, 29, 0.14);
+
+  --shadow-soft: 0 18px 50px rgba(74, 48, 38, 0.07);
+  --shadow-card: 0 24px 60px rgba(74, 48, 38, 0.09);
+  --shadow-float: 0 14px 34px rgba(74, 48, 38, 0.11);
+}

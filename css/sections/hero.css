@@ -1,0 +1,389 @@
+/* ==========================================================================
+   Section 1: Header Navigation & Hero Showcase
+   ========================================================================== */
+
+/* Header / Navbar */
+.site-header {
+  position: relative;
+  z-index: 20;
+  padding: 20px 0;
+  background-color: var(--color-bg);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #555555;
+  transition: color 0.18s ease;
+}
+
+.site-nav__link:hover,
+.site-nav__link--active {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.site-nav__chevron {
+  width: 13px;
+  height: 13px;
+  color: #777777;
+  margin-top: 1px;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-header__login {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: color 0.18s ease;
+}
+
+.site-header__login:hover {
+  color: var(--color-accent-dark);
+}
+
+.site-header__signup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-dark-btn);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.site-header__signup:hover {
+  background-color: var(--color-dark-btn-hover);
+  transform: translateY(-1px);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  padding-top: 36px;
+  padding-bottom: 84px;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto 44px;
+  padding: 0 20px;
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4.3vw, 58px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+}
+
+.hero__subtitle {
+  max-width: 490px;
+  margin: 0 auto 24px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.hero__cta-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* Full-Width Lush Daisies Backdrop behind Hero Card */
+.hero__daisies-wrap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 155px;
+  width: min(100vw, 1600px);
+  height: 950px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.hero__daisies-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+}
+
+/* Soft dreamy blur strictly on the lower part of the daisies so they dissolve naturally */
+.hero__daisies-img--bottom-blur {
+  filter: blur(10px);
+  opacity: 0.92;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.95) 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.95) 78%, transparent 100%);
+}
+
+/* Smooth fade into pure white at the very bottom */
+.hero__daisies-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 230px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.68) 48%,
+    rgba(255, 255, 255, 0.95) 78%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  z-index: 2;
+}
+
+/* Hero Showcase Wrapper */
+.hero__stage {
+  position: relative;
+  z-index: 5;
+  max-width: 1090px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Main Rounded Hero Visual Card */
+.hero-card {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  aspect-ratio: 16 / 9.7;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #aeb599;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+}
+
+.hero-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+/* Subtle bottom vignette for legibility */
+.hero-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 65%,
+    rgba(18, 24, 14, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+/* Floating UI Widgets inside Hero Card */
+.hero-widget {
+  position: absolute;
+  z-index: 10;
+  background-color: #ffffff;
+  box-shadow: var(--shadow-card);
+}
+
+/* 1. Resume Score Floating Pill (Upper-Left) */
+.hero-widget--score {
+  top: 38.5%;
+  left: 11.5%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 12px;
+}
+
+.hero-widget__score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-accent-dark);
+}
+
+.hero-widget__score-badge svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-accent);
+}
+
+.hero-widget__score-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #2b2b2b;
+}
+
+/* 2. Prompt Bar (Middle-Left) */
+.hero-widget--prompt {
+  top: 52.5%;
+  left: 7%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 14px;
+  border-radius: 11px;
+  min-width: 224px;
+}
+
+.hero-widget__prompt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #222222;
+}
+
+.hero-widget__prompt-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hero-widget__prompt-text {
+  font-size: 13px;
+  font-weight: 400;
+  color: #444444;
+}
+
+/* 3. Skills Floating Card (Bottom-Right) */
+.hero-widget--skills {
+  right: 11%;
+  bottom: 12%;
+  width: 214px;
+  padding: 16px 16px 18px;
+  border-radius: 15px;
+}
+
+.hero-widget__skills-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.hero-widget__skills-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.hero-widget__skills-title svg {
+  width: 13px;
+  height: 13px;
+  color: #777777;
+}
+
+/* Overlapping orange action button on top-right of Skills card */
+.hero-widget__skills-btn {
+  position: absolute;
+  right: -34px;
+  top: -4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: var(--color-accent-gradient);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(243, 154, 43, 0.38);
+}
+
+.hero-widget__skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-widget__skill-chip {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 11px;
+  border-radius: 7px;
+  background-color: var(--color-surface-chip);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #363636;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .hero__daisies-wrap {
+    top: 250px;
+    height: 680px;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-nav {
+    display: none;
+  }
+
+  .hero-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-widget--score {
+    top: 12%;
+    left: 5%;
+    padding: 8px 12px;
+  }
+
+  .hero-widget--prompt {
+    top: auto;
+    bottom: 12%;
+    left: 5%;
+    min-width: auto;
+    padding: 8px 14px;
+  }
+
+  .hero-widget--skills {
+    display: none;
+  }
+}

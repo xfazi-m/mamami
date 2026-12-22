@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="gallery">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pracownia Mamami — Taniec, Ruch i Psychologia dla Kobiet</title>
+
+  <!-- Adobe Typekit (Wreath strictly for "Mamami") + Lora (warm editorial serif for UI & body) -->
+  <link rel="stylesheet" href="https://use.typekit.net/def1acs.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css?v=5" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/navbar.css?v=16" />
+  <link rel="stylesheet" href="css/proposals.css?v=10" />
+</head>
+<body>
+  <!-- SVG Optical Refraction Filter for Apple Liquid Glass -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="liquid-glass-refraction" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Soft Pastel Ambient Background Aura -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+  </div>
+
+  <!-- ====================================================================
+       Centered-Logo Navbar (Logo na środku menu, linki po obu stronach)
+       ==================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__bar navbar__bar--centered">
+      <nav class="navbar__links navbar__links--left" aria-label="Nawigacja lewa">
+        <a href="#o-nas" class="navbar__link">O nas</a>
+
+        <div class="nav-dropdown" data-dropdown>
+          <button type="button" class="navbar__link nav-dropdown__trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Oferta</span>
+            <svg class="nav-dropdown__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+          <div class="nav-dropdown__menu" role="menu">
+            <div class="nav-submenu" data-submenu>
+              <a href="#zajecia-regularne" class="nav-dropdown__item nav-submenu__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                <span>Zajęcia regularne</span>
+                <svg class="nav-submenu__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" />
+                </svg>
+              </a>
+              <div class="nav-submenu__menu" role="menu">
+                <a href="#zajecia-taneczne" class="nav-dropdown__item" role="menuitem">Zajęcia taneczne</a>
+                <a href="#zajecia-fitnessowe" class="nav-dropdown__item" role="menuitem">Zajęcia fitnessowe</a>
+                <a href="#zajecia-grupowe-dzieci-mlodziez" class="nav-dropdown__item" role="menuitem">Zajęcia grupowe dla dzieci i młodzieży</a>
+                <a href="#zajecia-kobiety-niepelnosprawnosci-16" class="nav-dropdown__item" role="menuitem">Zajęcia dla kobiet z niepełnosprawnościami 16+</a>
+              </div>
+            </div>
+
+            <div class="nav-submenu" data-submenu>
+              <a href="#zajecia-specjalne" class="nav-dropdown__item nav-submenu__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                <span>Zajęcia specjalne</span>
+                <svg class="nav-submenu__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" />
+                </svg>
+              </a>
+              <div class="nav-submenu__menu" role="menu">
+                <a href="#kregi-kobiet" class="nav-dropdown__item" role="menuitem">Kręgi kobiet</a>
+                <a href="#warsztaty-taneczne" class="nav-dropdown__item" role="menuitem">Warsztaty taneczne</a>
+                <a href="#warsztaty-fitness" class="nav-dropdown__item" role="menuitem">Warsztaty fitness</a>
+              </div>
+            </div>
+
+            <div class="nav-submenu" data-submenu>
+              <a href="#terapia-indywidualna" class="nav-dropdown__item nav-submenu__trigger" role="menuitem" aria-haspopup="true" aria-expanded="false">
+                <span>Terapia indywidualna</span>
+                <svg class="nav-submenu__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 4l4 4-4 4" />
+                </svg>
+              </a>
+              <div class="nav-submenu__menu" role="menu">
+                <a href="#trening-sluchowy" class="nav-dropdown__item" role="menuitem">Trening słuchowy</a>
+                <a href="#konsultacja-psychologiczna" class="nav-dropdown__item" role="menuitem">Konsultacja psychologiczna</a>
+                <a href="#terapia-psychologiczna" class="nav-dropdown__item" role="menuitem">Terapia psychologiczna</a>
+              </div>
+            </div>
+
+            <a href="#grafik" class="nav-dropdown__item" role="menuitem">Grafik</a>
+            <a href="#cennik" class="nav-dropdown__item" role="menuitem">Cennik</a>
+          </div>
+        </div>
+
+        <a href="#galeria" class="navbar__link">Galeria</a>
+        <a href="#aktualnosci" class="navbar__link">Aktualności</a>
+        <a href="#dokumenty" class="navbar__link">Dokumenty</a>
+      </nav>
+
+      <a href="#top" class="navbar__brand" aria-label="Pracownia Mamami — Strona główna">
+        <img
+          src="assets/images/brand/logo-mamami-tree.svg"
+          alt="Logo Pracownia Mamami"
+          class="navbar__logo-img"
+        />
+      </a>
+
+      <div class="navbar__right-group">
+        <nav class="navbar__links navbar__links--right" aria-label="Nawigacja prawa">
+          <a href="#koszyk-inspiracji" class="navbar__link">Koszyk inspiracji</a>
+          <a href="#przy-kawce" class="navbar__link">Przy kawce</a>
+          <a href="qa.html" class="navbar__link">Q&amp;A</a>
+          <a href="#kontakt" class="navbar__link">Kontakt</a>
+        </nav>
+
+        <div class="navbar__actions">
+          <a href="#logowanie" class="btn-ghost">Zaloguj się</a>
+          <a href="#rejestracja" class="btn-primary magnetic">Rejestracja</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================================================================
+         Sekcja Hero: Galeria Ruchu (Wyśrodkowana + Bluszcz od góry do dołu)
+         ================================================================== -->
+    <section class="hero-gallery" aria-label="Sekcja powitalna">
+      <div class="hero-ivy" aria-hidden="true">
+        <img
+          src="assets/images/hero/watercolor-frame.jpg"
+          alt=""
+          class="hero-ivy__img"
+        />
+      </div>
+
+      <div class="wrap">
+        <div class="hero-gallery__header">
+          <h1 class="hero-gallery__title">
+            <span class="reveal-line"><span class="reveal-line__inner hero-gallery__brand"><em>Mamami</em></span></span>
+            <span class="reveal-line"><span class="reveal-line__inner hero-gallery__subbrand">Centrum Terapii Tańca i Ruchu</span></span>
+          </h1>
+
+          <p class="hero-gallery__lead hero-fade-in hero-fade-in--d1">
+            Kameralne zajęcia taneczne, ruch i wsparcie psychologiczne w miejscu stworzonym dla kobiet.
+            Bez kamer, bez nagrywania i bez oceniania - przychodzisz taka, jaka jesteś.
+          </p>
+
+          <div class="hero-gallery__cta hero-fade-in hero-fade-in--d2">
+            <a href="#rejestracja" class="btn-primary btn-primary--accent magnetic">Zarezerwuj pierwsze zajęcia</a>
+            <a href="#zajecia" class="btn-secondary magnetic">Zobacz grafik zajęć</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/polish-wreath.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/font-preview.js"></script>
+</body>
+</html>

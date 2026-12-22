@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Pracownia Mamami — Galeria Ruchu (Pełnoekranowy Hero z Bluszczem)
+   ========================================================================== */
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Soft ambient pastel aura disabled so page background matches pure #ffffff image background seamlessly */
+.ambient-canvas {
+  display: none;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.48;
+  animation: breathGlow 12s ease-in-out infinite;
+}
+
+.ambient-orb--1 {
+  width: 540px;
+  height: 540px;
+  top: -140px;
+  right: -80px;
+  background: var(--accent-soft);
+}
+
+.ambient-orb--2 {
+  width: 480px;
+  height: 480px;
+  bottom: -140px;
+  left: -140px;
+  background: var(--accent-secondary);
+  animation-delay: -5s;
+}
+
+/* Centered Full-Height Hero Section */
+.hero-gallery {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 112px 0 84px;
+  overflow: hidden;
+}
+
+/* Full-Page Botanical Ivy Frame */
+/* Zmień wartość `top` poniżej: większa liczba (np. 90px) przesuwa liście NIŻEJ, mniejsza/ujemna (np. 0px, -20px) WYŻEJ */
+.hero-ivy {
+  position: absolute;
+  top: 0px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-ivy__img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  mix-blend-mode: multiply;
+  opacity: 1;
+}
+
+.hero-gallery .wrap {
+  position: relative;
+  z-index: 5;
+}
+
+.hero-gallery__header {
+  position: relative;
+  text-align: center;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.hero-gallery__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 0 0 22px;
+}
+
+.hero-gallery__brand {
+  font-size: clamp(58px, 6.8vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+
+.hero-gallery__subbrand {
+  font-family: var(--font-sans);
+  font-size: clamp(26px, 2.8vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: #44433e;
+}
+
+.hero-gallery__title em {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--accent-primary);
+}
+
+/* Ręcznie dopasowane polskie znaki (ą, ć, ę, ł, ń, ó, ś, ź, ż) oraz klasyczne Z/z dla kroju Wreath */
+.wr-char {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+.wr-acute::after {
+  content: '';
+  position: absolute;
+  left: 55%;
+  top: -0.06em;
+  width: 0.055em;
+  height: 0.18em;
+  background-color: currentColor;
+  border-radius: 99px;
+  transform: translateX(-50%) rotate(30deg);
+}
+
+.wr-c-acute::after {
+  left: 58%;
+  top: 0.02em;
+}
+
+.wr-acute.wr-upper::after {
+  top: -0.18em;
+}
+
+.wr-ogonek::after {
+  content: '';
+  position: absolute;
+  left: 58%;
+  top: 0.74em;
+  width: 0.10em;
+  height: 0.12em;
+  border-left: 0.045em solid currentColor;
+  border-bottom: 0.045em solid currentColor;
+  border-bottom-left-radius: 99px;
+  transform: rotate(-14deg);
+}
+
+.wr-a-ogonek::after {
+  left: 65%;
+  top: 0.73em;
+}
+
+.wr-slash::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0.34em;
+  height: 0.055em;
+  background-color: currentColor;
+  border-radius: 99px;
+  transform: translate(-50%, -50%) rotate(-28deg);
+}
+
+.wr-dot::after {
+  content: '';
+  position: absolute;
+  left: 52%;
+  top: 0.08em;
+  width: 0.085em;
+  height: 0.085em;
+  background-color: currentColor;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.wr-z-clean {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+.wr-z-svg {
+  display: inline-block;
+  vertical-align: -0.04em;
+  overflow: visible;
+}
+
+.wr-z-svg--upper {
+  width: 0.50em;
+  height: 0.72em;
+  vertical-align: -0.10em;
+}
+
+.wr-z-svg--lower {
+  width: 0.36em;
+  height: 0.44em;
+  vertical-align: baseline;
+  transform: translateY(0.15em);
+}
+
+.hero-gallery__lead {
+  max-width: 650px;
+  margin: 0 auto 36px;
+  font-size: 17px;
+  line-height: 1.66;
+  color: var(--text-secondary);
+}
+
+.hero-gallery__cta {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .hero-ivy__img {
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-gallery {
+    padding: 96px 0 64px;
+  }
+  .hero-gallery__lead {
+    font-size: 15px;
+  }
+}

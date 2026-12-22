@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Pracownia Mamami — Smooth Scroll Reveal & Magnetic Interactions
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const navbar = document.getElementById('navbar');
+  const navbarBar = document.querySelector('.navbar__bar');
+
+  if (navbarBar) {
+    navbarBar.addEventListener('mousemove', (e) => {
+      const rect = navbarBar.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      navbarBar.style.setProperty('--glass-x', `${x.toFixed(1)}%`);
+      navbarBar.style.setProperty('--glass-y', `${y.toFixed(1)}%`);
+    });
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (navbar) {
+        navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+      }
+    },
+    { passive: true }
+  );
+
+  // Dropdown toggle for touch/click & Escape close
+  const dropdowns = document.querySelectorAll('[data-dropdown]');
+  dropdowns.forEach((dd) => {
+    const trigger = dd.querySelector('.nav-dropdown__trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains('is-open');
+      dropdowns.forEach((other) => {
+        other.classList.remove('is-open');
+        const t = other.querySelector('.nav-dropdown__trigger');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        dd.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', () => {
+    dropdowns.forEach((dd) => {
+      dd.classList.remove('is-open');
+      const t = dd.querySelector('.nav-dropdown__trigger');
+      if (t) t.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Scroll-Triggered Reveal System
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Tactile Magnetic Hover for Primary & Secondary Buttons
+  const magneticEls = document.querySelectorAll('.magnetic');
+  magneticEls.forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const relX = e.clientX - rect.left - rect.width / 2;
+      const relY = e.clientY - rect.top - rect.height / 2;
+      el.style.transform = `translate3d(${(relX * 0.14).toFixed(1)}px, ${(relY * 0.18).toFixed(1)}px, 0)`;
+    });
+
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = 'translate3d(0, 0, 0)';
+    });
+  });
+});

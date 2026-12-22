@@ -1,0 +1,478 @@
+/* ==========================================================================
+   Pracownia Mamami — Dynamic Island Apple Liquid Glass Navbar
+   ========================================================================== */
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: padding 0.4s var(--ease-out-expo);
+}
+
+.navbar.is-scrolled {
+  padding: 14px 24px;
+}
+
+.navbar__bar {
+  position: relative;
+  pointer-events: auto;
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 6px 10px 6px 16px;
+  border-radius: var(--radius-pill);
+  overflow: visible;
+  isolation: isolate;
+
+  /* True translucent Liquid Glass base without outer border frame */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(246, 250, 246, 0.28) 100%
+  );
+  border: none;
+  box-shadow: none;
+
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    background 0.4s ease;
+}
+
+/* Optical Refraction + Frosted Saturation Layer behind island content */
+.navbar__bar::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -2;
+  border-radius: inherit;
+  backdrop-filter: blur(22px) saturate(190%) contrast(106%) brightness(1.03);
+  -webkit-backdrop-filter: blur(22px) saturate(190%) contrast(106%) brightness(1.03);
+  filter: url(#liquid-glass-refraction);
+  pointer-events: none;
+}
+
+/* Specular Light Refraction Sheen (follows cursor subtly) */
+.navbar__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--glass-x, 50%) var(--glass-y, 0%),
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.16) 45%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.navbar__bar::before,
+.navbar__bar::after {
+  display: none;
+}
+
+.navbar__bar,
+.navbar.is-scrolled .navbar__bar {
+  background: transparent;
+}
+
+:root {
+  --logo-size: 112px;
+  --logo-offset-x: 0px; /* ujemne (np. -15px) = w LEWO, dodatnie (np. 15px) = w PRAWO */
+  --logo-offset-y: 0px; /* ujemne (np. -10px) = w GÓRĘ, dodatnie (np. 10px) = w DÓŁ */
+}
+
+
+.navbar__brand {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar__logo-img {
+  height: var(--logo-size);
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.navbar__bar--centered {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 22px;
+  padding: 8px 16px;
+  width: min(1240px, calc(100vw - 24px));
+}
+
+.navbar__links--left {
+  justify-content: flex-end;
+}
+
+.navbar__right-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* Center Navigation */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.navbar__link {
+  position: relative;
+  padding: 7px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Rozwijane menu "Oferta" ze strzałeczką */
+.nav-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transition: filter 0.24s ease;
+}
+
+.nav-dropdown:hover,
+.nav-dropdown.is-open {
+  z-index: 20;
+  filter: drop-shadow(0 16px 34px rgba(34, 33, 30, 0.12));
+}
+
+.nav-dropdown__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 202;
+  transition: background-color 0.2s ease, border-radius 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown:hover .nav-dropdown__trigger,
+.nav-dropdown.is-open .nav-dropdown__trigger {
+  background: #ffffff;
+  border-radius: 16px 16px 0 0;
+}
+
+/* Zaokrąglone wyjście otoczki łączące przycisk "Oferta" z panelem */
+.nav-dropdown__trigger::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -18px;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 100% 0, transparent 18px, #ffffff 18.5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.nav-dropdown:hover .nav-dropdown__trigger::after,
+.nav-dropdown.is-open .nav-dropdown__trigger::after {
+  opacity: 1;
+}
+
+.nav-dropdown__arrow {
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.nav-dropdown:hover .nav-dropdown__arrow,
+.nav-dropdown.is-open .nav-dropdown__arrow {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: -1px;
+  transform: translateY(4px);
+  min-width: 232px;
+  padding: 8px;
+  border-radius: 0 20px 20px 20px;
+  background: #ffffff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.28s var(--ease-out-expo), visibility 0.22s ease, border-radius 0.18s ease;
+  z-index: 200;
+}
+
+.nav-dropdown__menu:has(.nav-submenu:first-child:hover),
+.nav-dropdown__menu:has(.nav-submenu:first-child.is-open) {
+  border-top-right-radius: 0;
+}
+
+.nav-dropdown__menu:has(.nav-submenu:nth-child(3):hover),
+.nav-dropdown__menu:has(.nav-submenu:nth-child(3).is-open) {
+  border-bottom-right-radius: 0;
+}
+
+.nav-dropdown:hover .nav-dropdown__menu,
+.nav-dropdown.is-open .nav-dropdown__menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.nav-dropdown__item {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown__item:hover,
+.nav-submenu:hover > .nav-submenu__trigger,
+.nav-submenu.is-open > .nav-submenu__trigger {
+  background: var(--bg-surface-soft);
+  color: var(--accent-primary-hover);
+}
+
+/* Podmenu wysuwane w bok jako spójna część tego samego panelu */
+.nav-submenu {
+  position: relative;
+}
+
+.nav-submenu__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nav-submenu__arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.nav-submenu:hover .nav-submenu__arrow,
+.nav-submenu.is-open .nav-submenu__arrow {
+  transform: translateX(2px);
+  opacity: 1;
+}
+
+.nav-submenu__menu {
+  position: absolute;
+  top: -8px;
+  left: calc(100% + 7px);
+  min-width: 280px;
+  padding: 8px;
+  border-radius: 0 20px 20px 0;
+  background: #ffffff;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-4px);
+  transition: opacity 0.2s ease, transform 0.24s var(--ease-out-expo), visibility 0.2s ease;
+  z-index: 205;
+}
+
+/* Zaokrąglone wyjście u dołu łączące podmenu z głównym panelem (pominięte, gdy dół zrównuje się z końcem panelu) */
+.nav-submenu__menu::after {
+  content: '';
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 100% 100%, transparent 18px, #ffffff 18.5px);
+  pointer-events: none;
+}
+
+.nav-submenu:nth-child(3) .nav-submenu__menu::after {
+  display: none;
+}
+
+/* Zaokrąglone wyjście u góry dla drugiego podmenu ("Zajęcia specjalne") */
+.nav-submenu:not(:first-child) .nav-submenu__menu::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 100% 0, transparent 18px, #ffffff 18.5px);
+  pointer-events: none;
+}
+
+/* Niewidoczny mostek pod kursorem, aby podmenu nie zamykało się przy przejściu w bok */
+.nav-submenu:hover::after,
+.nav-submenu.is-open::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  right: -12px;
+  width: 16px;
+  z-index: 204;
+}
+
+.nav-submenu:hover .nav-submenu__menu,
+.nav-submenu.is-open .nav-submenu__menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.navbar__link:hover {
+  color: var(--text-primary);
+}
+
+.navbar__link.is-active {
+  color: var(--text-primary);
+  font-weight: 300;
+  border-bottom: 1.5px solid currentColor;
+  border-radius: 0;
+  padding-bottom: 4px;
+}
+
+/* Auth Actions: Zaloguj się & Rejestracja */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-ghost {
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.5);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.navbar .btn-primary {
+  font-size: 13.5px;
+  padding: 9px 20px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  background: var(--text-primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(34, 33, 30, 0.08);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary);
+  box-shadow: 0 6px 18px rgba(34, 33, 30, 0.1);
+}
+
+.btn-primary--accent {
+  background: var(--accent-btn-bg, #c5d4a1);
+  color: var(--text-primary);
+  box-shadow: 0 4px 14px rgba(136, 158, 100, 0.14);
+}
+
+.btn-primary--accent:hover {
+  background: var(--accent-btn-hover, #b4c58c);
+  color: var(--text-primary);
+  box-shadow: 0 6px 18px rgba(136, 158, 100, 0.22);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-surface-soft);
+  border-color: var(--accent-primary);
+}
+
+@media (max-width: 980px) {
+  .navbar__links {
+    display: none;
+  }
+  .navbar__bar--centered {
+    grid-template-columns: auto 1fr;
+    width: fit-content;
+  }
+  .navbar__right-group {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    padding: 12px 14px;
+  }
+  .navbar__logo-img {
+    height: 42px;
+  }
+  .btn-ghost {
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .btn-primary {
+    padding: 9px 15px;
+    font-size: 12.5px;
+  }
+}

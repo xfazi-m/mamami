@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Smooth Editorial Motion & Scroll-Driven Animations
+   ========================================================================== */
+
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.reveal-line__inner {
+  display: block;
+  transform: translateY(108%);
+  opacity: 0;
+  animation: lineSlideUp 1.05s var(--ease-out-expo) forwards;
+}
+
+.reveal-line:nth-child(2) .reveal-line__inner {
+  animation-delay: 0.12s;
+}
+
+.reveal-line:nth-child(3) .reveal-line__inner {
+  animation-delay: 0.24s;
+}
+
+@keyframes lineSlideUp {
+  0% {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.hero-fade-in {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: softFadeUp 0.95s var(--ease-out-expo) forwards;
+}
+
+.hero-fade-in--d1 { animation-delay: 0.18s; }
+.hero-fade-in--d2 { animation-delay: 0.30s; }
+.hero-fade-in--d3 { animation-delay: 0.42s; }
+.hero-fade-in--d4 { animation-delay: 0.52s; }
+
+@keyframes softFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+[data-reveal='scale'] {
+  opacity: 0;
+  transform: scale(0.95) translateY(24px);
+}
+
+[data-reveal='left'] {
+  opacity: 0;
+  transform: translateX(-28px);
+}
+
+[data-reveal='right'] {
+  opacity: 0;
+  transform: translateX(28px);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-delay='1'] { transition-delay: 0.08s; }
+[data-delay='2'] { transition-delay: 0.16s; }
+[data-delay='3'] { transition-delay: 0.24s; }
+[data-delay='4'] { transition-delay: 0.32s; }
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.float-gentle {
+  animation: gentleFloat 6.5s ease-in-out infinite;
+}
+
+.float-gentle--slow {
+  animation: gentleFloat 8.5s ease-in-out infinite reverse;
+}
+
+@keyframes breathGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-soft));
+  z-index: 200;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
+.magnetic {
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line__inner,
+  .hero-fade-in,
+  [data-reveal] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .float-gentle,
+  .float-gentle--slow,
+  .marquee__track {
+    animation: none !important;
+  }
+}

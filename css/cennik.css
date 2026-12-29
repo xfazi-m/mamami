@@ -61,22 +61,23 @@
   margin: 0;
 }
 
-/* Trzy równe panele z tekstem wyśrodkowanym i przyciskiem */
+/* Pięć równych paneli wyśrodkowanych (3 u góry + 2 poniżej na środku) */
 .pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  align-items: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
 }
 
 .pricing-card {
+  flex: 0 1 286px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 26px;
-  min-height: 276px;
-  padding: 34px 24px 30px;
+  gap: 24px;
+  min-height: 256px;
+  padding: 32px 24px 28px;
   border-radius: 26px;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
@@ -159,9 +160,58 @@
   box-shadow: 0 6px 18px rgba(136, 158, 100, 0.22);
 }
 
-/* Sekcja szczegółowego cennika po kliknięciu "Zobacz ofertę" */
+/* Nawigacja powrotna oraz pigułki podstron cennika */
+.pricing-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.pricing-back:hover {
+  color: var(--text-primary);
+  transform: translateX(-2px);
+}
+
+.pricing-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 30px;
+}
+
+.pricing-subnav__link {
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(34, 33, 30, 0.11);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pricing-subnav__link:hover {
+  border-color: rgba(124, 146, 87, 0.5);
+  color: var(--text-primary);
+}
+
+.pricing-subnav__link.is-active {
+  background: var(--accent-btn-bg, #c5d4a1);
+  border-color: transparent;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Karta ze szczegółowym cennikiem na dedykowanej podstronie */
 .pricing-details {
-  margin-top: 34px;
+  max-width: 760px;
+  margin: 0 auto;
   padding: 34px 36px;
   border-radius: 26px;
   background: rgba(255, 255, 255, 0.94);
@@ -169,7 +219,6 @@
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(34, 33, 30, 0.09);
   box-shadow: 0 14px 36px rgba(34, 33, 30, 0.06);
-  animation: pricingFadeIn 0.32s var(--ease-out-expo);
 }
 
 .pricing-details[hidden] {
@@ -317,13 +366,16 @@
   }
 
   .pricing-grid {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: center;
     gap: 18px;
     max-width: 380px;
     margin: 0 auto;
   }
 
   .pricing-card {
+    flex: none;
+    width: 100%;
     min-height: 0;
     padding: 28px 22px 26px;
     gap: 22px;

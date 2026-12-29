@@ -130,7 +130,7 @@
   flex-shrink: 0;
   font-size: 14px;
   font-weight: 400;
-  color: var(--text-primary);
+  color: var(--accent-primary, #6d7f4e);
   padding-bottom: 2px;
   border-bottom: 1px solid currentColor;
   white-space: nowrap;
@@ -139,7 +139,7 @@
 
 .pricing-cat-row:hover .pricing-cat-row__link,
 .pricing-cat-row:focus-visible .pricing-cat-row__link {
-  color: var(--accent-primary, #6d7f4e);
+  color: #4f5f35;
   transform: translateX(2px);
 }
 

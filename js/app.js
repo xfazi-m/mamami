@@ -136,4 +136,38 @@ document.addEventListener('DOMContentLoaded', () => {
       el.style.transform = 'translate3d(0, 0, 0)';
     });
   });
+
+  // Płynne zanikanie zawartości przy przechodzeniu między podstronami Cennika
+  const pricingContainer = document.querySelector('.pricing-container');
+  if (pricingContainer) {
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        pricingContainer.classList.remove('is-leaving');
+      }
+    });
+
+    const transitionLinks = document.querySelectorAll('.pricing-cat-row, .pricing-back');
+    transitionLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (
+          e.defaultPrevented ||
+          e.metaKey ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          e.altKey ||
+          link.target === '_blank'
+        ) {
+          return;
+        }
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+
+        e.preventDefault();
+        pricingContainer.classList.add('is-leaving');
+        window.setTimeout(() => {
+          window.location.href = link.href;
+        }, 250);
+      });
+    });
+  }
 });

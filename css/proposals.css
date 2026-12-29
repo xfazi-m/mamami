@@ -270,23 +270,26 @@ body {
 }
 
 @media (max-width: 560px) {
+  .hero-gallery .wrap {
+    padding: 0 34px;
+  }
   body.page-home .hero-gallery {
-    padding: 88px 0 48px;
+    padding: 88px 0 56px;
   }
   .hero-gallery__title {
     margin-bottom: 16px;
   }
   .hero-gallery__brand {
-    font-size: clamp(46px, 13vw, 62px);
+    font-size: clamp(44px, 12.5vw, 60px);
   }
   .hero-gallery__subbrand {
-    font-size: clamp(19px, 5.4vw, 26px);
+    font-size: clamp(18px, 4.9vw, 25px);
   }
   .hero-gallery__lead {
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 1.58;
-    max-width: 300px;
-    margin: 0 auto 26px;
+    max-width: 280px;
+    margin: 0 auto 24px;
   }
   .hero-gallery__cta {
     flex-direction: column;

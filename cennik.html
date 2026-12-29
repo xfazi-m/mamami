@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="css/tokens.css?v=5" />
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/navbar.css?v=18" />
-  <link rel="stylesheet" href="css/proposals.css?v=12" />
-  <link rel="stylesheet" href="css/cennik.css?v=2" />
+  <link rel="stylesheet" href="css/proposals.css?v=13" />
+  <link rel="stylesheet" href="css/cennik.css?v=3" />
   <link rel="stylesheet" href="css/footer.css?v=2" />
 </head>
 <body>
@@ -251,7 +251,7 @@
       </header>
 
       <section class="pricing-grid" aria-label="Kategorie cennika">
-        <a href="#kobieta" class="pricing-card">
+        <a href="#kobieta" class="pricing-card" data-pricing-target="kobieta">
           <div class="pricing-card__content">
             <h2 class="pricing-card__title">Kobieta</h2>
             <p class="pricing-card__desc">
@@ -261,9 +261,9 @@
           <span class="pricing-card__btn">Zobacz ofertę</span>
         </a>
 
-        <a href="#dziewczynka-nastolatka" class="pricing-card">
+        <a href="#dziewczynka-nastolatka" class="pricing-card" data-pricing-target="dziewczynka-nastolatka">
           <div class="pricing-card__content">
-            <h2 class="pricing-card__title">Dziewczynka / Nastolatka</h2>
+            <h2 class="pricing-card__title">Dziewczynka i nastolatka</h2>
             <p class="pricing-card__desc">
               Zajęcia rozwijające świadomość ciała, pewność siebie i swobodę ruchu dla młodszych uczestniczek.
             </p>
@@ -271,7 +271,7 @@
           <span class="pricing-card__btn">Zobacz ofertę</span>
         </a>
 
-        <a href="#zajecia-grupowe" class="pricing-card">
+        <a href="#zajecia-grupowe" class="pricing-card" data-pricing-target="zajecia-grupowe">
           <div class="pricing-card__content">
             <h2 class="pricing-card__title">Zajęcia grupowe</h2>
             <p class="pricing-card__desc">
@@ -280,6 +280,126 @@
           </div>
           <span class="pricing-card__btn">Zobacz ofertę</span>
         </a>
+      </section>
+
+      <section class="pricing-details" id="cennik-szczegoly" aria-label="Szczegółowy cennik" hidden>
+        <div class="pricing-details__top">
+          <div>
+            <h2 class="pricing-details__heading" id="pricingDetailsHeading">Cennik — Kobieta</h2>
+            <p class="pricing-details__note">Przykładowe pozycje oferty — szczegółowy cennik w przygotowaniu.</p>
+          </div>
+
+          <div class="pricing-tabs" role="tablist" aria-label="Wybierz kategorię cennika">
+            <button type="button" class="pricing-tab" role="tab" aria-selected="false" data-pricing-target="kobieta">
+              Kobieta
+            </button>
+            <button type="button" class="pricing-tab" role="tab" aria-selected="false" data-pricing-target="dziewczynka-nastolatka">
+              Dziewczynka i nastolatka
+            </button>
+            <button type="button" class="pricing-tab" role="tab" aria-selected="false" data-pricing-target="zajecia-grupowe">
+              Zajęcia grupowe
+            </button>
+          </div>
+        </div>
+
+        <div class="pricing-panel" data-pricing-panel="kobieta" hidden>
+          <ul class="pricing-list">
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Konsultacja psychologiczna</span>
+                <span class="pricing-row__meta">Spotkanie indywidualne &middot; 50 min</span>
+              </div>
+              <span class="pricing-row__price">180 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Terapia indywidualna (DMT / psychologiczna)</span>
+                <span class="pricing-row__meta">Sesja indywidualna &middot; 50 min</span>
+              </div>
+              <span class="pricing-row__price">200 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Trening słuchowy</span>
+                <span class="pricing-row__meta">Indywidualny program wsparcia &middot; 1 sesja</span>
+              </div>
+              <span class="pricing-row__price">160 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Zajęcia taneczne lub fitnessowe — pojedyncze wejście</span>
+                <span class="pricing-row__meta">Zajęcia kameralne &middot; 60 min</span>
+              </div>
+              <span class="pricing-row__price">65 zł</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pricing-panel" data-pricing-panel="dziewczynka-nastolatka" hidden>
+          <ul class="pricing-list">
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Zajęcia ruchowo-taneczne dla dziewczynek</span>
+                <span class="pricing-row__meta">Grupa rówieśnicza &middot; 60 min</span>
+              </div>
+              <span class="pricing-row__price">60 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Zajęcia ruchowe dla nastolatek</span>
+                <span class="pricing-row__meta">Praca z ciałem i pewnością siebie &middot; 60 min</span>
+              </div>
+              <span class="pricing-row__price">65 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Karnet miesięczny (4 spotkania)</span>
+                <span class="pricing-row__meta">Stała grupa raz w tygodniu</span>
+              </div>
+              <span class="pricing-row__price">220 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Konsultacja psychologiczna dla młodzieży</span>
+                <span class="pricing-row__meta">Spotkanie indywidualne &middot; 50 min</span>
+              </div>
+              <span class="pricing-row__price">180 zł</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pricing-panel" data-pricing-panel="zajecia-grupowe" hidden>
+          <ul class="pricing-list">
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Zajęcia regularne — karnet 4 wejścia</span>
+                <span class="pricing-row__meta">Ważny przez 30 dni &middot; zajęcia taneczne lub fitness</span>
+              </div>
+              <span class="pricing-row__price">230 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Zajęcia regularne — karnet 8 wejść</span>
+                <span class="pricing-row__meta">Ważny przez 30 dni &middot; 2 razy w tygodniu</span>
+              </div>
+              <span class="pricing-row__price">420 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Krąg kobiet</span>
+                <span class="pricing-row__meta">Kameralne spotkanie tematyczne &middot; 120 min</span>
+              </div>
+              <span class="pricing-row__price">120 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Warsztaty taneczne lub fitness</span>
+                <span class="pricing-row__meta">Spotkanie weekendowe &middot; 120–150 min</span>
+              </div>
+              <span class="pricing-row__price">140 zł</span>
+            </li>
+          </ul>
+        </div>
       </section>
     </div>
   </main>
@@ -358,5 +478,6 @@
   </footer>
 
   <script src="js/app.js"></script>
+  <script src="js/cennik.js"></script>
 </body>
 </html>

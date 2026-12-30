@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
           revealOverlay.classList.add('is-done');
         });
       });
-      window.setTimeout(() => revealOverlay.remove(), 880);
+      window.setTimeout(() => revealOverlay.remove(), 680);
     } catch (_) {
       // Ignoruj nieprawidłowy zapis sesji
     }
@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       window.setTimeout(() => {
         window.location.href = link.href;
-      }, 780);
+      }, 560);
     });
   });
 });

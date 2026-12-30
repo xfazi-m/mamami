@@ -559,34 +559,44 @@
     position: fixed;
     inset: 0;
     z-index: 200;
-    overflow-y: hidden;
+    overflow: hidden;
     overscroll-behavior: contain;
     touch-action: pan-y;
     padding: 76px 26px 28px;
-    background:
-      radial-gradient(120% 70% at 88% 4%, rgba(215, 226, 193, 0.42) 0%, rgba(252, 252, 249, 0) 58%),
-      radial-gradient(90% 60% at 10% 95%, rgba(226, 234, 209, 0.34) 0%, rgba(252, 252, 249, 0) 60%),
-      #fcfcf9;
-    clip-path: circle(0% at calc(100% - 38px) 46px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    will-change: clip-path, opacity;
-    transition:
-      clip-path 0.88s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.3s ease 0.58s,
-      visibility 0.88s ease;
+    transition: opacity 0.24s ease 0.36s, visibility 0.62s ease;
+  }
+
+  .mobile-menu::before {
+    content: '';
+    position: fixed;
+    right: 38px;
+    top: 46px;
+    width: 260vmax;
+    height: 260vmax;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 75% 25%, rgba(215, 226, 193, 0.44) 0%, rgba(252, 252, 249, 0) 52%),
+      #fcfcf9;
+    transform: translate3d(50%, -50%, 0) scale(0);
+    will-change: transform;
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .mobile-menu.is-open {
-    clip-path: circle(155% at calc(100% - 38px) 46px);
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transition:
-      clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.25s ease 0s,
-      visibility 0s ease;
+    transition: opacity 0.16s ease 0s, visibility 0s ease;
+  }
+
+  .mobile-menu.is-open::before {
+    transform: translate3d(50%, -50%, 0) scale(1);
+    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .mobile-menu.has-expanded,
@@ -737,10 +747,10 @@
   }
   .mobile-menu {
     padding: 72px 22px 26px;
-    clip-path: circle(0% at calc(100% - 36px) 44px);
   }
-  .mobile-menu.is-open {
-    clip-path: circle(155% at calc(100% - 36px) 44px);
+  .mobile-menu::before {
+    right: 36px;
+    top: 44px;
   }
 }
 

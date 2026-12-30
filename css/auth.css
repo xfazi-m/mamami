@@ -57,9 +57,7 @@
 .auth-card {
   padding: 24px 30px 22px;
   border-radius: 26px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(34, 33, 30, 0.08);
   box-shadow: 0 22px 54px rgba(34, 33, 30, 0.07);
 }

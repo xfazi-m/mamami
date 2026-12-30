@@ -61,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const setMobileMenuOpen = (open) => {
     if (!mobileToggle || !mobileMenu) return;
     mobileMenu.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('is-mobile-menu-open', open);
     mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     mobileToggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
     mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');

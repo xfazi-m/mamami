@@ -173,4 +173,65 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // Fala wychodząca dokładnie od klikniętego przycisku Zaloguj się / Rejestracja
+  const waveStateRaw = sessionStorage.getItem('mamamiWave');
+  if (waveStateRaw) {
+    sessionStorage.removeItem('mamamiWave');
+    try {
+      const waveState = JSON.parse(waveStateRaw);
+      const revealOverlay = document.createElement('div');
+      revealOverlay.className = 'page-wave-overlay is-revealing';
+      revealOverlay.style.setProperty('--wave-x', `${waveState.x}px`);
+      revealOverlay.style.setProperty('--wave-y', `${waveState.y}px`);
+      document.body.appendChild(revealOverlay);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          revealOverlay.classList.add('is-done');
+        });
+      });
+      window.setTimeout(() => revealOverlay.remove(), 520);
+    } catch (_) {
+      // Ignoruj nieprawidłowy zapis sesji
+    }
+  }
+
+  const authWaveLinks = document.querySelectorAll('a[href$="logowanie.html"], a[href$="rejestracja.html"]');
+  authWaveLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (
+        e.defaultPrevented ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey ||
+        link.target === '_blank'
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      const rect = link.getBoundingClientRect();
+      const originX = rect.width > 0 ? Math.round(rect.left + rect.width / 2) : Math.round(window.innerWidth / 2);
+      const originY = rect.height > 0 ? Math.round(rect.top + rect.height / 2) : 44;
+
+      sessionStorage.setItem('mamamiWave', JSON.stringify({ x: originX, y: originY }));
+
+      const overlay = document.createElement('div');
+      overlay.className = 'page-wave-overlay';
+      overlay.style.setProperty('--wave-x', `${originX}px`);
+      overlay.style.setProperty('--wave-y', `${originY}px`);
+      document.body.appendChild(overlay);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          overlay.classList.add('is-expanding');
+        });
+      });
+
+      window.setTimeout(() => {
+        window.location.href = link.href;
+      }, 620);
+    });
+  });
 });

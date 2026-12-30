@@ -172,3 +172,32 @@
     animation: none !important;
   }
 }
+
+/* Pełnoekranowa fala wychodząca dokładnie od klikniętego elementu (Zaloguj / Rejestracja) */
+.page-wave-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 88% 4%, rgba(215, 226, 193, 0.48) 0%, rgba(252, 252, 249, 0) 58%),
+    radial-gradient(90% 60% at 10% 95%, rgba(226, 234, 209, 0.36) 0%, rgba(252, 252, 249, 0) 60%),
+    #fcfcf9;
+  clip-path: circle(0% at var(--wave-x, 50%) var(--wave-y, 50%));
+  will-change: clip-path, opacity;
+  transition: clip-path 0.88s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.page-wave-overlay.is-expanding {
+  pointer-events: auto;
+  clip-path: circle(165% at var(--wave-x, 50%) var(--wave-y, 50%));
+}
+
+.page-wave-overlay.is-revealing {
+  clip-path: circle(165% at var(--wave-x, 50%) var(--wave-y, 50%));
+  opacity: 1;
+}
+
+.page-wave-overlay.is-revealing.is-done {
+  opacity: 0;
+}

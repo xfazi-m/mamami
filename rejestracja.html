@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="css/animations.css?v=2" />
   <link rel="stylesheet" href="css/navbar.css?v=26" />
   <link rel="stylesheet" href="css/proposals.css?v=15" />
-  <link rel="stylesheet" href="css/auth.css?v=3" />
+  <link rel="stylesheet" href="css/auth.css?v=4" />
   <link rel="stylesheet" href="css/footer.css?v=2" />
 </head>
 <body>
@@ -309,15 +309,15 @@
               </button>
             </div>
 
-            <div class="password-strength" aria-live="polite">
+            <div class="password-strength" id="passwordStrength" aria-live="polite">
               <div class="password-strength__track">
                 <div class="password-strength__fill" id="passwordStrengthFill" data-level="0"></div>
               </div>
               <ul class="password-rules">
-                <li class="password-rule" data-rule="length">Min. 8 znaków</li>
-                <li class="password-rule" data-rule="case">Wielka i mała litera</li>
-                <li class="password-rule" data-rule="number">Minimum 1 cyfra</li>
-                <li class="password-rule" data-rule="special">Znak specjalny (!@#...)</li>
+                <li class="password-rule" data-rule="length">8+ znaków</li>
+                <li class="password-rule" data-rule="case">A-Z i a-z</li>
+                <li class="password-rule" data-rule="number">Cyfra</li>
+                <li class="password-rule" data-rule="special">Znak (!@#)</li>
               </ul>
             </div>
           </div>

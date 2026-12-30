@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailInput = document.getElementById('regEmail');
     const pwInput = document.getElementById('regPassword');
     const confirmInput = document.getElementById('regPasswordConfirm');
+    const strengthBox = document.getElementById('passwordStrength');
     const strengthFill = document.getElementById('passwordStrengthFill');
     const matchHint = document.getElementById('passwordMatchHint');
     const feedback = document.getElementById('authFeedback');
@@ -74,6 +75,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const evaluatePassword = (val) => {
+      if (strengthBox) {
+        strengthBox.classList.toggle('is-visible', val.length > 0);
+      }
       let score = 0;
       Object.entries(rules).forEach(([key, fn]) => {
         const met = fn(val);

@@ -89,6 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const willOpen = !group.classList.contains('is-open');
         group.classList.toggle('is-open', willOpen);
         btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        const anyOpen = mobileMenu.querySelector('[data-mobile-accordion].is-open') !== null;
+        mobileMenu.classList.toggle('has-expanded', anyOpen);
       });
     });
 

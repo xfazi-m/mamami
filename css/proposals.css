@@ -251,7 +251,8 @@ body {
     height: 100dvh;
     min-height: 100dvh;
     max-height: 100dvh;
-    padding: 96px 0 56px;
+    align-items: flex-start;
+    padding: 132px 0 56px;
     overflow: hidden;
   }
   .hero-ivy {
@@ -274,7 +275,7 @@ body {
     padding: 0 34px;
   }
   body.page-home .hero-gallery {
-    padding: 88px 0 56px;
+    padding: 122px 0 56px;
   }
   .hero-gallery__title {
     margin-bottom: 16px;

@@ -505,6 +505,10 @@
 }
 
 @media (max-width: 980px) {
+  .navbar__bar {
+    isolation: auto;
+  }
+
   .navbar__links {
     display: none;
   }
@@ -541,6 +545,17 @@
     grid-column: 3;
     grid-row: 1;
     justify-self: end;
+  }
+
+  .navbar__hamburger[aria-expanded='true'] {
+    position: fixed;
+    top: 22px;
+    right: 16px;
+    z-index: 220;
+  }
+
+  .navbar__hamburger[aria-expanded='true'] .navbar__hamburger-line {
+    width: 24px;
   }
 
   .mobile-menu {

@@ -180,12 +180,12 @@
   z-index: 9999;
   pointer-events: none;
   background:
-    radial-gradient(120% 70% at 88% 4%, rgba(215, 226, 193, 0.48) 0%, rgba(252, 252, 249, 0) 58%),
-    radial-gradient(90% 60% at 10% 95%, rgba(226, 234, 209, 0.36) 0%, rgba(252, 252, 249, 0) 60%),
+    radial-gradient(120% 70% at 88% 4%, rgba(215, 226, 193, 0.5) 0%, rgba(252, 252, 249, 0) 58%),
+    radial-gradient(90% 60% at 10% 95%, rgba(226, 234, 209, 0.38) 0%, rgba(252, 252, 249, 0) 60%),
     #fcfcf9;
   clip-path: circle(0% at var(--wave-x, 50%) var(--wave-y, 50%));
   will-change: clip-path, opacity;
-  transition: clip-path 0.88s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transition: clip-path 0.82s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
 }
 
 .page-wave-overlay.is-expanding {
@@ -196,8 +196,10 @@
 .page-wave-overlay.is-revealing {
   clip-path: circle(165% at var(--wave-x, 50%) var(--wave-y, 50%));
   opacity: 1;
+  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease 0.58s;
 }
 
 .page-wave-overlay.is-revealing.is-done {
+  clip-path: circle(0% at var(--wave-x, 50%) var(--wave-y, 50%));
   opacity: 0;
 }

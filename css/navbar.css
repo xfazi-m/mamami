@@ -573,9 +573,9 @@
     pointer-events: none;
     will-change: clip-path, opacity;
     transition:
-      clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.45s ease,
-      visibility 1.05s ease;
+      clip-path 0.88s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease 0.58s,
+      visibility 0.88s ease;
   }
 
   .mobile-menu.is-open {
@@ -583,6 +583,10 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transition:
+      clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease 0s,
+      visibility 0s ease;
   }
 
   .mobile-menu.has-expanded,

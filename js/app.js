@@ -234,4 +234,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 560);
     });
   });
+
+  // Rozwijane opisy zajęć ("Zobacz więcej") na podstronach Oferty
+  const classItems = document.querySelectorAll('[data-class-item]');
+  classItems.forEach((item) => {
+    const btn = item.querySelector('.pricing-more-btn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      btn.textContent = willOpen ? 'Zwiń opis' : 'Zobacz więcej';
+    });
+  });
 });

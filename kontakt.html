@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="css/animations.css?v=2" />
   <link rel="stylesheet" href="css/navbar.css?v=26" />
   <link rel="stylesheet" href="css/proposals.css?v=15" />
-  <link rel="stylesheet" href="css/kontakt.css?v=1" />
+  <link rel="stylesheet" href="css/kontakt.css?v=2" />
   <link rel="stylesheet" href="css/footer.css?v=2" />
 </head>
 <body>
@@ -250,59 +250,131 @@
         </p>
       </header>
 
-      <section class="contact-grid" aria-label="Dane kontaktowe i mapa dojazdu">
-        <div class="contact-info">
-          <div class="contact-block">
-            <span class="contact-block__label">Telefon</span>
-            <p class="contact-block__value">
-              <a href="tel:+48500000001" class="contact-link">+48 500 000 001</a>
-            </p>
-            <p class="contact-block__value">
-              <a href="tel:+48500000002" class="contact-link">+48 500 000 002</a>
-            </p>
+      <section class="contact-grid" aria-label="Dane kontaktowe, mapa i formularz">
+        <div class="contact-left">
+          <div class="contact-info">
+            <div class="contact-block">
+              <span class="contact-block__label">Telefon</span>
+              <p class="contact-block__value">
+                <a href="tel:+48500000001" class="contact-link">+48 500 000 001</a>
+              </p>
+              <p class="contact-block__value">
+                <a href="tel:+48500000002" class="contact-link">+48 500 000 002</a>
+              </p>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-block__label">E-mail</span>
+              <p class="contact-block__value">
+                <a href="mailto:kontakt@mamami.pl" class="contact-link">kontakt@mamami.pl</a>
+              </p>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-block__label">Adres</span>
+              <p class="contact-block__value">
+                ul. Ceglana 2B<br />
+                05-806 Komorów
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Ceglana+2B,+05-806+Komor%C3%B3w"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-map-action"
+              >
+                Wyznacz trasę
+              </a>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-block__label">Godziny otwarcia</span>
+              <p class="contact-block__value">
+                Poniedziałek – Piątek<br />
+                9:00 – 20:00
+              </p>
+            </div>
           </div>
 
-          <div class="contact-block">
-            <span class="contact-block__label">E-mail</span>
-            <p class="contact-block__value">
-              <a href="mailto:kontakt@mamami.pl" class="contact-link">kontakt@mamami.pl</a>
-            </p>
-          </div>
-
-          <div class="contact-block">
-            <span class="contact-block__label">Adres</span>
-            <p class="contact-block__value">
-              ul. Ceglana 2B<br />
-              05-806 Komorów
-            </p>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Ceglana+2B,+05-806+Komor%C3%B3w"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="contact-map-action"
-            >
-              Wyznacz trasę w Mapach Google
-            </a>
-          </div>
-
-          <div class="contact-block">
-            <span class="contact-block__label">Godziny otwarcia</span>
-            <p class="contact-block__value">
-              Poniedziałek – Piątek<br />
-              9:00 – 20:00
-            </p>
+          <div class="contact-map-wrap">
+            <iframe
+              class="contact-map"
+              title="Mapa dojazdu — Mamami, ul. Ceglana 2B, Komorów"
+              src="https://maps.google.com/maps?q=Ceglana+2B,+05-806+Komor%C3%B3w&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
           </div>
         </div>
 
-        <div class="contact-map-wrap">
-          <iframe
-            class="contact-map"
-            title="Mapa dojazdu — Mamami, ul. Ceglana 2B, Komorów"
-            src="https://maps.google.com/maps?q=Ceglana+2B,+05-806+Komor%C3%B3w&t=&z=16&ie=UTF8&iwloc=&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
+        <div class="contact-form-card">
+          <div class="contact-form-card__head">
+            <h2 class="contact-form-card__title">Napisz do nas</h2>
+            <p class="contact-form-card__lead">Odpowiemy najszybciej, jak to możliwe.</p>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="contact-form__row">
+              <div class="contact-field">
+                <label for="contactName" class="contact-label">Imię i nazwisko</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  class="contact-input"
+                  placeholder="Anna Kowalska"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="contact-field">
+                <label for="contactEmail" class="contact-label">Adres e-mail</label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  name="email"
+                  class="contact-input"
+                  placeholder="twoj@email.pl"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="contact-field">
+              <label for="contactTopic" class="contact-label">Temat wiadomości</label>
+              <select id="contactTopic" name="topic" class="contact-select">
+                <option value="zajecia">Pytanie o zajęcia</option>
+                <option value="probne">Zajęcia próbne</option>
+                <option value="indywidualna">Konsultacja / terapia indywidualna</option>
+                <option value="warsztaty">Warsztaty weekendowe / kręgi kobiet</option>
+                <option value="inne">Inny temat</option>
+              </select>
+            </div>
+
+            <div class="contact-field">
+              <label for="contactMessage" class="contact-label">Wiadomość</label>
+              <textarea
+                id="contactMessage"
+                name="message"
+                class="contact-textarea"
+                placeholder="Napisz, w czym możemy Ci pomóc..."
+                required
+              ></textarea>
+            </div>
+
+            <label class="contact-consent">
+              <input type="checkbox" id="contactConsent" required />
+              <span>Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na wiadomość.</span>
+            </label>
+
+            <button type="submit" class="btn-primary btn-primary--accent contact-submit">
+              Wyślij wiadomość
+            </button>
+          </form>
+
+          <div class="contact-feedback" id="contactFeedback" role="status" aria-live="polite" hidden></div>
         </div>
       </section>
     </div>
@@ -382,5 +454,6 @@
   </footer>
 
   <script src="js/app.js"></script>
+  <script src="js/kontakt.js"></script>
 </body>
 </html>

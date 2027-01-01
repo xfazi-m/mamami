@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="css/animations.css?v=2" />
   <link rel="stylesheet" href="css/navbar.css?v=26" />
   <link rel="stylesheet" href="css/proposals.css?v=15" />
-  <link rel="stylesheet" href="css/cennik.css?v=10" />
+  <link rel="stylesheet" href="css/cennik.css?v=11" />
   <link rel="stylesheet" href="css/footer.css?v=2" />
 </head>
 <body>
@@ -249,29 +249,81 @@
         <p class="pricing-header__lead">Konsultacje psychologiczne, terapia oraz trening słuchowy.</p>
       </header>
 
-      <ul class="pricing-list" aria-label="Cennik: Zajęcia indywidualne">
-        <li class="pricing-row">
-          <div class="pricing-row__info">
-            <span class="pricing-row__name">Konsultacja psychologiczna</span>
-            <span class="pricing-row__meta">Spotkanie indywidualne &middot; 50 min</span>
+      <div class="pricing-groups" aria-label="Cennik: Zajęcia indywidualne">
+        <section class="pricing-group">
+          <div class="pricing-group__head">
+            <h2 class="pricing-group__title">Konsultacja psychologiczna / pedagogiczna</h2>
           </div>
-          <span class="pricing-row__price">180 zł</span>
-        </li>
-        <li class="pricing-row">
-          <div class="pricing-row__info">
-            <span class="pricing-row__name">Terapia psychologiczna / DMT</span>
-            <span class="pricing-row__meta">Sesja indywidualna &middot; 50 min</span>
+          <ul class="pricing-list">
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Spotkanie indywidualne</span>
+                <span class="pricing-row__meta">60 min</span>
+              </div>
+              <span class="pricing-row__price">150 zł</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="pricing-group">
+          <div class="pricing-group__head">
+            <h2 class="pricing-group__title">Terapia psychologiczna / pedagogiczna</h2>
+            <p class="pricing-group__sub">50 min</p>
           </div>
-          <span class="pricing-row__price">200 zł</span>
-        </li>
-        <li class="pricing-row">
-          <div class="pricing-row__info">
-            <span class="pricing-row__name">Trening słuchowy</span>
-            <span class="pricing-row__meta">Indywidualny program wsparcia &middot; 1 sesja</span>
+          <ul class="pricing-list">
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Pojedyncze wejście</span>
+              </div>
+              <span class="pricing-row__price">150 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Karnet 4 wejścia</span>
+                <span class="pricing-row__meta">Ważny 33 dni</span>
+              </div>
+              <span class="pricing-row__price">560 zł</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="pricing-group">
+          <div class="pricing-group__head">
+            <h2 class="pricing-group__title">Zintegrowany Neurotrening Słuchowy</h2>
+            <p class="pricing-group__sub">Metoda Trójfazowa: HRV, Percepcja Słuchowa &amp; Neuroakustyka</p>
           </div>
-          <span class="pricing-row__price">160 zł</span>
-        </li>
-      </ul>
+          <ul class="pricing-list">
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Konsultacja wstępna</span>
+                <span class="pricing-row__meta">30&ndash;40 min</span>
+              </div>
+              <span class="pricing-row__price">100 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Całość &mdash; cykl 12 spotkań + materiały do pracy w domu</span>
+                <span class="pricing-row__meta">50 min</span>
+              </div>
+              <span class="pricing-row__price">1900 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Płatność w ratach (3 raty)</span>
+                <span class="pricing-row__meta">50 min &middot; cykl 12 spotkań</span>
+              </div>
+              <span class="pricing-row__price">3 &times; 700 zł</span>
+            </li>
+            <li class="pricing-row">
+              <div class="pricing-row__info">
+                <span class="pricing-row__name">Pojedyncze spotkanie</span>
+                <span class="pricing-row__meta">50 min</span>
+              </div>
+              <span class="pricing-row__price">200 zł</span>
+            </li>
+          </ul>
+        </section>
+      </div>
     </div>
   </main>
 

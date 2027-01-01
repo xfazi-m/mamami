@@ -204,6 +204,43 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Grupy z kilkoma wariantami cenowymi */
+.pricing-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pricing-group__head {
+  margin-bottom: 6px;
+  padding: 0 6px;
+}
+
+.pricing-group__title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.pricing-group__sub {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 3px 0 0;
+}
+
+.pricing-group .pricing-row {
+  padding: 8px 6px;
+}
+
+.pricing-group .pricing-row__name {
+  font-size: 15px;
+  font-weight: 400;
+}
+
 @media (max-width: 980px) {
   .pricing-ivy {
     height: 100lvh;
@@ -306,6 +343,32 @@
 
   .pricing-row__price {
     font-size: 13.5px;
+  }
+
+  .pricing-groups {
+    gap: 18px;
+  }
+
+  .pricing-group__head {
+    text-align: center;
+    padding: 0;
+    margin-bottom: 4px;
+  }
+
+  .pricing-group__title {
+    font-size: 15px;
+  }
+
+  .pricing-group__sub {
+    font-size: 11.5px;
+  }
+
+  .pricing-group .pricing-row {
+    padding: 5px 0;
+  }
+
+  .pricing-group .pricing-row__name {
+    font-size: 12.5px;
   }
 }
 

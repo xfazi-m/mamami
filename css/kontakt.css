@@ -91,13 +91,9 @@
 
 .contact-info {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 18px;
-  padding: 26px 26px 24px;
-  border-radius: 26px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(34, 33, 30, 0.08);
-  box-shadow: 0 16px 40px rgba(34, 33, 30, 0.05);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+  padding: 4px 2px 6px;
 }
 
 .contact-block {
@@ -258,12 +254,118 @@
 }
 
 .contact-input:focus,
-.contact-select:focus,
 .contact-textarea:focus {
   outline: none;
   background: #ffffff;
   border-color: rgba(124, 146, 87, 0.78);
   box-shadow: 0 0 0 3.5px rgba(136, 158, 100, 0.14);
+}
+
+/* Własne, płynnie animowane rozwijane menu Tematu */
+.contact-dropdown {
+  position: relative;
+}
+
+.contact-dropdown__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 33, 30, 0.14);
+  background: rgba(252, 252, 249, 0.85);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.contact-dropdown__trigger:hover {
+  border-color: rgba(124, 146, 87, 0.52);
+}
+
+.contact-dropdown.is-open .contact-dropdown__trigger,
+.contact-dropdown__trigger:focus-visible {
+  outline: none;
+  background: #ffffff;
+  border-color: rgba(124, 146, 87, 0.78);
+  box-shadow: 0 0 0 3.5px rgba(136, 158, 100, 0.14);
+}
+
+.contact-dropdown__arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: transform 0.28s var(--ease-out-expo), opacity 0.2s ease;
+}
+
+.contact-dropdown.is-open .contact-dropdown__arrow {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.contact-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 6px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(34, 33, 30, 0.09);
+  box-shadow: 0 18px 40px rgba(34, 33, 30, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.985);
+  transform-origin: top center;
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s var(--ease-out-expo),
+    visibility 0.22s ease;
+}
+
+.contact-dropdown.is-open .contact-dropdown__menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.contact-dropdown__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.contact-dropdown__option:hover {
+  background: rgba(197, 212, 161, 0.24);
+}
+
+.contact-dropdown__option.is-selected {
+  background: rgba(197, 212, 161, 0.36);
+  font-weight: 500;
 }
 
 .contact-input.is-error,
@@ -355,7 +457,12 @@
   .contact-info {
     grid-template-columns: 1fr;
     gap: 16px;
-    padding: 22px 20px;
+    padding: 0;
+    text-align: center;
+  }
+
+  .contact-block {
+    align-items: center;
   }
 
   .contact-form-card {

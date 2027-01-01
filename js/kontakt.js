@@ -1,8 +1,55 @@
 /* ==========================================================================
-   Mamami — Walidacja formularza kontaktowego
+   Mamami — Walidacja formularza kontaktowego i animowane rozwijane menu
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Własne rozwijane menu "Temat wiadomości"
+  const dropdown = document.getElementById('contactTopicDropdown');
+  const trigger = document.getElementById('contactTopicTrigger');
+  const valueLabel = document.getElementById('contactTopicValue');
+  const hiddenInput = document.getElementById('contactTopic');
+
+  if (dropdown && trigger && valueLabel && hiddenInput) {
+    const options = dropdown.querySelectorAll('.contact-dropdown__option');
+
+    const setDropdownOpen = (open) => {
+      dropdown.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDropdownOpen(!dropdown.classList.contains('is-open'));
+    });
+
+    options.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const val = opt.dataset.value || opt.textContent.trim();
+        valueLabel.textContent = val;
+        hiddenInput.value = val;
+        options.forEach((o) => {
+          const selected = o === opt;
+          o.classList.toggle('is-selected', selected);
+          o.setAttribute('aria-selected', selected ? 'true' : 'false');
+        });
+        setDropdownOpen(false);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setDropdownOpen(false);
+      }
+    });
+  }
+
+  // Walidacja formularza kontaktowego
   const form = document.getElementById('contactForm');
   if (!form) return;
 

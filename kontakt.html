@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="css/animations.css?v=2" />
   <link rel="stylesheet" href="css/navbar.css?v=26" />
   <link rel="stylesheet" href="css/proposals.css?v=15" />
-  <link rel="stylesheet" href="css/kontakt.css?v=3" />
+  <link rel="stylesheet" href="css/kontakt.css?v=4" />
   <link rel="stylesheet" href="css/footer.css?v=2" />
 </head>
 <body>
@@ -256,24 +256,21 @@
             <div class="contact-block">
               <span class="contact-block__label">Telefon</span>
               <p class="contact-block__value">
-                <a href="tel:+48500000001" class="contact-link">+48 500 000 001</a>
-              </p>
-              <p class="contact-block__value">
-                <a href="tel:+48500000002" class="contact-link">+48 500 000 002</a>
+                <a href="tel:+48791191662" class="contact-link">791 191 662</a>
               </p>
             </div>
 
             <div class="contact-block">
               <span class="contact-block__label">E-mail</span>
               <p class="contact-block__value">
-                <a href="mailto:kontakt@mamami.pl" class="contact-link">kontakt@mamami.pl</a>
+                <a href="mailto:centrum.mamami@gmail.com" class="contact-link">centrum.mamami@gmail.com</a>
               </p>
             </div>
 
-            <div class="contact-block">
+            <div class="contact-block contact-block--full">
               <span class="contact-block__label">Adres</span>
               <p class="contact-block__value">
-                ul. Ceglana 2B<br />
+                ul. Ceglana 2B lok. 3 (1 piętro)<br />
                 05-806 Komorów
               </p>
               <a
@@ -285,20 +282,12 @@
                 Wyznacz trasę
               </a>
             </div>
-
-            <div class="contact-block">
-              <span class="contact-block__label">Godziny otwarcia</span>
-              <p class="contact-block__value">
-                Poniedziałek – Piątek<br />
-                9:00 – 20:00
-              </p>
-            </div>
           </div>
 
           <div class="contact-map-wrap">
             <iframe
               class="contact-map"
-              title="Mapa dojazdu — Mamami, ul. Ceglana 2B, Komorów"
+              title="Mapa dojazdu — Mamami, ul. Ceglana 2B lok. 3, Komorów"
               src="https://maps.google.com/maps?q=Ceglana+2B,+05-806+Komor%C3%B3w&t=&z=16&ie=UTF8&iwloc=&output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
@@ -343,14 +332,30 @@
             </div>
 
             <div class="contact-field">
-              <label for="contactTopic" class="contact-label">Temat wiadomości</label>
-              <select id="contactTopic" name="topic" class="contact-select">
-                <option value="zajecia">Pytanie o zajęcia</option>
-                <option value="probne">Zajęcia próbne</option>
-                <option value="indywidualna">Konsultacja / terapia indywidualna</option>
-                <option value="warsztaty">Warsztaty weekendowe / kręgi kobiet</option>
-                <option value="inne">Inny temat</option>
-              </select>
+              <span class="contact-label" id="contactTopicLabel">Temat wiadomości</span>
+              <input type="hidden" id="contactTopic" name="topic" value="Pytanie o zajęcia" />
+              <div class="contact-dropdown" id="contactTopicDropdown">
+                <button
+                  type="button"
+                  class="contact-dropdown__trigger"
+                  id="contactTopicTrigger"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-labelledby="contactTopicLabel contactTopicValue"
+                >
+                  <span id="contactTopicValue">Pytanie o zajęcia</span>
+                  <svg class="contact-dropdown__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+                <div class="contact-dropdown__menu" role="listbox" aria-labelledby="contactTopicLabel">
+                  <button type="button" class="contact-dropdown__option is-selected" role="option" aria-selected="true" data-value="Pytanie o zajęcia">Pytanie o zajęcia</button>
+                  <button type="button" class="contact-dropdown__option" role="option" aria-selected="false" data-value="Zajęcia próbne">Zajęcia próbne</button>
+                  <button type="button" class="contact-dropdown__option" role="option" aria-selected="false" data-value="Konsultacja / terapia indywidualna">Konsultacja / terapia indywidualna</button>
+                  <button type="button" class="contact-dropdown__option" role="option" aria-selected="false" data-value="Warsztaty weekendowe / kręgi kobiet">Warsztaty weekendowe / kręgi kobiet</button>
+                  <button type="button" class="contact-dropdown__option" role="option" aria-selected="false" data-value="Inny temat">Inny temat</button>
+                </div>
+              </div>
             </div>
 
             <div class="contact-field">
@@ -436,7 +441,7 @@
           <ul class="site-footer__list">
             <li><a href="logowanie.html" class="site-footer__link">Zaloguj się</a></li>
             <li><a href="rejestracja.html" class="site-footer__link">Rejestracja</a></li>
-            <li><a href="mailto:kontakt@mamami.pl" class="site-footer__link">kontakt@mamami.pl</a></li>
+            <li><a href="mailto:centrum.mamami@gmail.com" class="site-footer__link">centrum.mamami@gmail.com</a></li>
           </ul>
           <p class="site-footer__meta" style="margin-top: 12px;">Poniedziałek – Piątek<br />9:00 – 20:00</p>
         </div>

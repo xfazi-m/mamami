@@ -452,7 +452,7 @@
   .pricing-nowrap-mobile {
     display: inline-block;
     white-space: nowrap;
-    font-size: clamp(11px, 3.2vw, 13.5px);
+    font-size: clamp(10.6px, 3.05vw, 13.5px);
   }
 
   .pricing-group__sub {

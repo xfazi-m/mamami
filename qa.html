@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="css/animations.css?v=2" />
   <link rel="stylesheet" href="css/navbar.css?v=26" />
   <link rel="stylesheet" href="css/proposals.css?v=15" />
-  <link rel="stylesheet" href="css/qa.css?v=9" />
+  <link rel="stylesheet" href="css/qa.css?v=10" />
   <link rel="stylesheet" href="css/footer.css?v=2" />
 </head>
 <body>
@@ -252,214 +252,578 @@
       <header class="qa-header">
         <h1 class="qa-header__title">Najczęściej zadawane pytania</h1>
         <p class="qa-header__lead">
-          Kliknij wybrane pytanie, aby rozwinąć odpowiedź.
+          Wybierz kategorię, a następnie kliknij pytanie, aby rozwinąć odpowiedź.
         </p>
       </header>
 
-      <section class="qa-grid" aria-label="Pytania i odpowiedzi">
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Czy muszę mieć doświadczenie w tańcu?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
+      <section class="qa-categories" aria-label="Kategorie pytań i odpowiedzi">
+        <section class="qa-cat" data-qa-cat>
+          <button type="button" class="qa-cat__trigger" aria-expanded="false">
+            <span class="qa-cat__title">Pierwsze zajęcia, zapisy i sprawy organizacyjne</span>
+            <span class="qa-cat__chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Nie — zajęcia w Mamami są tworzone tak, aby każda kobieta mogła wejść w ruch we własnym tempie, bez porównywania się i presji.
-              </p>
+          <div class="qa-cat__panel">
+            <div class="qa-cat__inner">
+              <div class="qa-list">
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Jak zapisać się na zajęcia i czy obowiązują wcześniejsze rezerwacje miejsc?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Na każde zajęcia (grupowe i indywidualne) obowiązują wcześniejsze zapisy, ponieważ pracujemy w kameralnych grupach i chcemy zapewnić każdej uczestniczce komfort oraz miejsce na sali. Zapisu można dokonać po zalogowaniu na stronie, mailowo na centrum.mamami@gmail.com lub przez formularz w zakładce Kontakt.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Jak liczne są grupy na zajęciach stałych?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Zajęcia prowadzimy w małych, kameralnych grupach (maksymalnie kilka–kilkanaście osób w zależności od charakteru zajęć, a na warsztatach terapeutyczno-rozwojowych do 4 osób), dzięki czemu prowadząca może poświęcić uwagę każdej uczestniczce.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Co trzeba ze sobą zabrać na pierwszą wizytę (strój, obuwie zmienne, mata, woda)?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Wystarczy wygodny strój niekrępujący ruchów, czyste obuwie zmienne oraz butelka wody. Maty i pozostały sprzęt do ćwiczeń czekają na miejscu w pracowni.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Jakie obuwie sprawdzi się najlepiej na zajęciach tanecznych i na stepach?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Najlepiej sprawdzi się lekkie obuwie sportowe na czystej, niebrudzącej podeszwie z dobrą amortyzacją i stabilizacją stopy. Na zajęciach relaksacyjnych lub stretchingu można ćwiczyć w skarpetkach lub boso.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy na miejscu jest szatnia, w której można się spokojnie przebrać?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Tak, w pracowni znajduje się wygodna szatnia, w której można spokojnie się przebrać i zostawić rzeczy przed zajęciami.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Ile minut przed rozpoczęciem zajęć najlepiej przyjść?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Najlepiej przyjść około 10–15 minut przed rozpoczęciem zajęć, aby na spokojnie się przebrać, napić wody i poczuć atmosferę pracowni przed startem.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Jak działają karnety, czy można wykupić pojedyncze wejście i jakie formy płatności akceptujecie?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Można skorzystać zarówno z pojedynczego wejścia, jak i karnetu (np. na 4 lub 8 wejść, ważnego 33 dni). Szczegółowe ceny znajdują się w zakładce Cennik, a płatności i zasady rezerwacji potwierdzamy podczas zapisu.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Co zrobić w przypadku choroby lub nieobecności – czy zajęcia można odwołać albo odrobić w innym terminie?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">W razie choroby lub nagłej nieobecności prosimy o jak najwcześniejszą informację mailową lub przez formularz kontaktowy. Karnet zachowuje ważność przez 33 dni, co pozwala elastycznie zaplanować wejścia w trakcie jego trwania.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Jak do Was dojechać (również komunikacją) i czy w pobliżu jest miejsce do zaparkowania?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Pracownia mieści się przy ul. Ceglanej 2B w Komorowie (05-806), w pobliżu stacji kolejki WKD Komorów. W okolicy znajdują się również miejsca do zaparkowania dla osób przyjeżdżających samochodem.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy muszę być zarejestrowana i jakie płyną z tego korzyści?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Rejestracja konta na stronie ułatwia szybkie zapisy na zajęcia, podgląd wybranych terminów oraz wygodniejsze zarządzanie rezerwacjami. W razie potrzeby można jednak skontaktować się z nami również bezpośrednio przez zakładkę Kontakt.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Czy podczas zajęć są robione nagrania?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
+        </section>
+        <section class="qa-cat" data-qa-cat>
+          <button type="button" class="qa-cat__trigger" aria-expanded="false">
+            <span class="qa-cat__title">Zajęcia taneczne i fitnessowe dla kobiet</span>
+            <span class="qa-cat__chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Nigdy. W naszej przestrzeni obowiązuje zasada pełnej prywatności: bez kamer, bez telefonów i bez publikowania wizerunku uczestniczek.
-              </p>
+          <div class="qa-cat__panel">
+            <div class="qa-cat__inner">
+              <div class="qa-list">
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy poradzę sobie na zajęciach tanecznych na stepach, jeśli nigdy wcześniej nie tańczyłam i nie ćwiczyłam na stepie?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Tak — grupy dla początkujących (np. Afro-Latino Step - basic) są stworzone właśnie z myślą o osobach stawiających pierwsze kroki. Kroki wprowadzamy stopniowo, bez presji i oceniania.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy jeśli mam tylko doświadczenie w Zumbie lub Salsation to poradzę sobie na waszych zajęciach i czym się one różnią od tych form?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Jak najbardziej! Doświadczenie z Zumby lub Salsation będzie świetnym ułatwieniem. W Mamami pracujemy w bardziej kameralnej atmosferze, z większym naciskiem na świadomość ciała, płynność ruchu oraz łączenie tańca z elementami stepu i choreografii dopasowanej do grupy.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy mając lat 40+, 50+, 60+, 70+ mogę przyjść na zajęcia i czy dam sobie radę?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Oczywiście — na zajęcia przychodzą kobiety w każdym wieku, mamy także dedykowaną grupę „Tańczę, bo lubię 45+”. Tempo i intensywność ruchu zawsze można dopasować do własnych możliwości i samopoczucia.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Nie mam dobrej kondycji ani nie jestem rozciągnięta – od jakich zajęć najlepiej zacząć?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Świetnym początkiem będą zajęcia „Tańczę, bo lubię 45+”, „Afro-Latino Step - basic” albo spokojniejsza „Stacja Regeneracja: Stretching + relaksacja”, które pozwalają łagodnie poprawić kondycję, mobilność i samopoczucie.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czym różnią się poszczególne zajęcia w grafiku (np. stretching, trening obwodowy, zajęcia wzmacniające kręgosłup) i jak wybrać najlepsze dla siebie?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Stacja Aktywacja (trening obwodowy) wzmacnia całe ciało i buduje wytrzymałość, Stacja Stabilizacja skupia się na mięśniach głębokich i wsparciu kręgosłupa, a Stacja Regeneracja to rozciąganie i wyciszenie. Jeśli nie wiesz, od czego zacząć, chętnie doradzimy podczas krótkiej rozmowy lub na zajęciach pokazowych.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy na zajęcia ruchowe mogą przychodzić osoby z bólami kręgosłupa, po kontuzjach lub w ciąży / po porodzie?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">W takich sytuacjach prosimy o wcześniejszą informację przed zapisem — pomożemy dobrać bezpieczną formę ruchu (np. trening mięśni głębokich lub spokojny stretching) i w razie potrzeby poprosimy o zgodę lekarza lub fizjoterapeuty prowadzącego.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy muszę mieć własny sprzęt (step, matę, gumy), czy wszystko jest dostępne w pracowni?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Wszystkie potrzebne akcesoria — stepy, maty, gumy oporowe i drobny sprzęt fitness — są dostępne na miejscu w pracowni.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy można dołączyć do grupy regularnej w trakcie trwania miesiąca lub semestru?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Tak, do większości grup regularnych można dołączyć w dowolnym momencie, o ile są wolne miejsca. Wystarczy zapisać się na wybrane zajęcia.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Jak ubrać się na pierwsze zajęcia?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
+        </section>
+        <section class="qa-cat" data-qa-cat>
+          <button type="button" class="qa-cat__trigger" aria-expanded="false">
+            <span class="qa-cat__title">Zajęcia dla kobiet z niepełnosprawnościami</span>
+            <span class="qa-cat__chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Wystarczy wygodny strój niekrępujący ruchów, czysta para obuwia zamiennego lub skarpetki oraz butelka wody.
-              </p>
+          <div class="qa-cat__panel">
+            <div class="qa-cat__inner">
+              <div class="qa-list">
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Dla kobiet z jakim rodzajem i stopniem niepełnosprawności przeznaczone są te zajęcia?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Zajęcia przeznaczone są dla kobiet 16+ z różnymi rodzajami i stopniami niepełnosprawności — zarówno ruchowej, jak i intelektualnej czy sensorycznej. Przed dołączeniem zapraszamy na bezpłatną konsultację wstępną, aby najlepiej dopasować grupę.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy lokal jest dostosowany architektonicznie (wejście bez schodów, szerokość przejść, toaleta)?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Jeśli potrzebujesz szczegółowych informacji o dostępności wejścia, przejść i toalety pod kątem konkretnego sprzętu lub potrzeb ruchowych, skontaktuj się z nami przed wizytą — przekażemy dokładne wymiary i pomożemy w komfortowym przyjściu na miejsce.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Jak wyglądają zajęcia w praktyce i czy ćwiczenia są indywidualnie dopasowywane do możliwości uczestniczek?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Zajęcia taneczne i fizjoprofilaktyczne trwają 60 minut i są prowadzone równolegle przez dwie prowadzące w grupie do 10 osób. Dzięki temu każde ćwiczenie można na bieżąco modyfikować i dopasować do indywidualnych możliwości uczestniczki.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy podczas zajęć może być obecny opiekun lub asystent, czy grupy spotykają się samodzielnie?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">W razie potrzeby opiekun lub asystent może wspierać uczestniczkę przed i po zajęciach lub towarzyszyć jej podczas spotkania — ustalamy to indywidualnie podczas bezpłatnej konsultacji wstępnej.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy przed pierwszymi zajęciami potrzebna jest konsultacja, zaświadczenie lekarskie lub krótka rozmowa o potrzebach uczestniczki?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Tak, zapraszamy na bezpłatną 20-minutową konsultację wstępną, podczas której rozmawiamy o potrzebach, komforcie i ewentualnych przeciwwskazaniach zdrowotnych, aby zajęcia były w pełni bezpieczne i wspierające.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Jak liczne są grupy w Mamami?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
+        </section>
+        <section class="qa-cat" data-qa-cat>
+          <button type="button" class="qa-cat__trigger" aria-expanded="false">
+            <span class="qa-cat__title">Zajęcia i warsztaty dla dziewczynek i nastolatek</span>
+            <span class="qa-cat__chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Pracujemy wyłącznie w kameralnych grupach, żeby każda uczestniczka miała przestrzeń do ruchu, swobodę i uważność prowadzącej.
-              </p>
+          <div class="qa-cat__panel">
+            <div class="qa-cat__inner">
+              <div class="qa-list">
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">W jakich przedziałach wiekowych tworzone są grupy taneczne oraz warsztaty terapeutyczno-rozwojowe?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Prowadzimy grupy taneczne Stepy Latino dla dziewczynek 11–14 lat, Reggaeton & Dancehall dla nastolatek 15+, Pracownię twórczych pomysłów (warsztaty artystyczne i rękodzielnicze 10+) oraz kameralne warsztaty terapeutyczne rozwoju sensorycznego, poznawczego i społecznego.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy dziecko musi mieć wcześniejsze doświadczenie taneczne lub sportowe?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Nie — nie jest wymagane żadne wcześniejsze doświadczenie. Wszystkie zajęcia prowadzone są od podstaw, w przyjaznej i wspierającej atmosferze.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czym dokładnie są warsztaty terapeutyczne rozwoju sensorycznego dla dziewczynek i jak przebiega spotkanie?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">To 60-minutowe kameralne spotkania łączące ruch, ćwiczenia sensoryczne, elementy poznawcze i trening umiejętności społecznych w bezpiecznej małej grupie (maksymalnie kilka uczestniczek).</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy na warsztaty rozwojowo-sensoryczne dziecko potrzebuje orzeczenia lub diagnozy, czy są otwarte dla każdej dziewczynki?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Orzeczenie ani diagnoza nie są wymagane — warsztaty są otwarte dla każdej dziewczynki, która może skorzystać ze wsparcia w rozwoju sensorycznym, emocjonalnym i społecznym. Przed dołączeniem zapraszamy na bezpłatną konsultację naborową (20 min).</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy rodzic może zostać na sali podczas pierwszych zajęć, czy lepiej, żeby zaczekał na zewnątrz?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Aby uczestniczki mogły swobodnie budować samodzielność i relacje w grupie, zajęcia odbywają się bez obecności rodziców na sali. Na pierwsze wejście można oczywiście spokojnie odprowadzić dziecko i porozmawiać z prowadzącą przed drzwiami sali.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Co zrobić, jeśli dziecko jest nieśmiałe i obawia się pierwszego spotkania w nowej grupie?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Warto przyjść kilka minut wcześniej i powiedzieć o tym prowadzącej — zadbamy o łagodne wprowadzenie bez stawiania dziecka w centrum uwagi na siłę. Dobrym pierwszym krokiem jest też krótka konsultacja wstępna.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czym są spotkania w formie kręgów dla nastolatek, jakie tematy są tam poruszane i czy obowiązuje zasada poufności?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">„Między nami nastolatkami” to 90-minutowe spotkania w bezpiecznym gronie rówieśniczek, poświęcone relacjom, emocjom, pewności siebie i codziennym wyzwaniom. Obowiązuje na nich ścisła zasada poufności oraz wzajemnego szacunku.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy na zajęcia dla niepełnoletnich wymagana jest pisemna zgoda rodzica lub opiekuna?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Tak — w przypadku uczestniczek niepełnoletnich wymagana jest zgoda rodzica lub opiekuna prawnego na udział w zajęciach.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Czy mogę przyjść na zajęcia próbne?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
+        </section>
+        <section class="qa-cat" data-qa-cat>
+          <button type="button" class="qa-cat__trigger" aria-expanded="false">
+            <span class="qa-cat__title">Konsultacje, terapia i trening słuchowy</span>
+            <span class="qa-cat__chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Tak, możesz zapisać się na pojedyncze pierwsze spotkanie, poczuć atmosferę miejsca i dopiero potem zdecydować o regularnym udziale.
-              </p>
+          <div class="qa-cat__panel">
+            <div class="qa-cat__inner">
+              <div class="qa-list">
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Jak wygląda pierwsza konsultacja psychologiczna lub pedagogiczna i ile trwa?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Standardowa konsultacja psychologiczna lub pedagogiczna trwa 60 minut (a bezpłatna konsultacja wstępna 20 minut) i jest spokojną rozmową o aktualnych trudnościach, potrzebach oraz możliwych formach dalszego wsparcia.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy na pierwszą konsultację dotyczącą dziecka przychodzą najpierw sami rodzice, czy od razu z dzieckiem?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">W przypadku młodszych dzieci pierwsza konsultacja często odbywa się z samymi rodzicami, aby móc swobodnie porozmawiać o sytuacji dziecka; w przypadku nastolatek ustalamy to indywidualnie przy zapisie.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Kiedy wybrać konsultację psychologiczną, a kiedy pedagogiczną?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Konsultacja psychologiczna sprawdzi się przy trudnościach emocjonalnych, relacyjnych, stresie czy kryzysach, natomiast pedagogiczna — przy wyzwaniach szkolnych, koncentracji, organizacji nauki i rozwoju poznawczym. Jeśli nie jesteś pewna wyboru, pomożemy podczas kontaktu.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy przed rozpoczęciem terapii lub treningu słuchowego potrzebna jest wcześniejsza diagnoza lub skierowanie?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Nie jest potrzebne żadne skierowanie ani wcześniejsza diagnoza. Przed rozpoczęciem Zintegrowanego Neurotreningu Słuchowego odbywa się jedynie 30–40 minutowa konsultacja wstępna.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Na czym polega trening słuchowy, dla kogo jest przeznaczony, jak często odbywają się spotkania i jak długo trwa cały cykl?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Zintegrowany Neurotrening Słuchowy (Metoda Trójfazowa: HRV, Percepcja Słuchowa & Neuroakustyka) wspiera koncentrację, regulację układu nerwowego i przetwarzanie słuchowe. Pełny cykl obejmuje 12 spotkań po 50 minut oraz materiały do pracy w domu.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Jak wygląda kwestia poufności podczas terapii i konsultacji (zwłaszcza w pracy z nastolatkami)?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Wszystkie konsultacje i sesje terapeutyczne objęte są ścisłą tajemnicą zawodową i zasadą pełnej poufności. W pracy z nastolatkami dbamy o zaufanie młodej osoby, przekazując rodzicom jedynie ogólne wskazówki wspierające, o ile nie występuje zagrożenie bezpieczeństwa.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Z jakim wyprzedzeniem trzeba odwołać spotkanie indywidualne, żeby nie ponosić kosztów?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Prosimy o odwołanie lub przełożenie spotkania indywidualnego najpóźniej 24 godziny przed umówionym terminem — szczegóły potwierdzamy podczas rezerwacji terminu.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Czym różnią się zajęcia regularne od specjalnych?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
+        </section>
+        <section class="qa-cat" data-qa-cat>
+          <button type="button" class="qa-cat__trigger" aria-expanded="false">
+            <span class="qa-cat__title">Zajęcia specjalne, warsztaty i zajęcia pokazowe</span>
+            <span class="qa-cat__chevron" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
           </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Zajęcia regularne odbywają się co tydzień w stałym rytmie, natomiast zajęcia specjalne to tematyczne kręgi kobiet oraz warsztaty.
-              </p>
+          <div class="qa-cat__panel">
+            <div class="qa-cat__inner">
+              <div class="qa-list">
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy muszę chodzić do Was na zajęcia regularne lub mieć karnet, żeby zapisać się na warsztaty specjalne?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Nie — na wszystkie zajęcia specjalne, warsztaty weekendowe i spotkania kręgów można zapisać się jednorazowo, bez konieczności posiadania karnetu czy uczęszczania na zajęcia regularne.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Czy darmowe zajęcia pokazowe zobowiązują do wykupienia karnetu i czy obowiązują na nie zapisy?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Bezpłatne zajęcia pokazowe (30 min fitness/taniec lub 20 min konsultacje) nie zobowiązują do wykupienia karnetu. Obowiązują na nie jedynie wcześniejsze zapisy ze względu na ograniczoną liczbę miejsc.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Ile razy można skorzystać z darmowych zajęć pokazowych?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Z bezpłatnych zajęć pokazowych lub konsultacji wstępnej można skorzystać jednorazowo na start, aby poznać pracownię, prowadzącą i atmosferę przed wyborem stałej grupy.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Dla jakiego poziomu zaawansowania są warsztaty taneczne, fitnessowe i spotkania ze specjalnymi gośćmi?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Poziom zaawansowania zależy od tematu konkretnego wydarzenia — większość warsztatów jest otwarta dla różnych poziomów, a szczegółowy opis zawsze podajemy przy ogłoszeniu terminu w Aktualnościach i Grafiku.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Jak wyglądają spotkania „Między nami kobietami” i „Między nami nastolatkami” – czy trzeba się jakoś przygotować i czy muszę zabierać głos, jeśli wolę tylko słuchać?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Nie trzeba się w żaden sposób przygotowywać. To 90-minutowe spotkania w bezpiecznej, ciepłej atmosferze — możesz aktywnie dzielić się swoimi przemyśleniami albo po prostu słuchać i być obok bez żadnej presji.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Co dzieje się z opłatą za warsztat jednorazowy, jeśli w ostatniej chwili nie będę mogła przyjść (czy mogę przekazać miejsce innej osobie)?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Jeśli w ostatniej chwili nie możesz pojawić się na warsztacie, swoje miejsce możesz bez problemu przekazać innej osobie — wystarczy dać nam wcześniej znać mailowo lub przez formularz kontaktowy.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="qa-item" data-qa-item>
+                  <button type="button" class="qa-trigger" aria-expanded="false">
+                    <span class="qa-trigger__text">Gdzie najwygodniej śledzić terminy nadchodzących warsztatów specjalnych, spotkań i zajęć pokazowych?</span>
+                    <span class="qa-icon" aria-hidden="true"><img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" /><img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" /></span>
+                  </button>
+                  <div class="qa-panel">
+                    <div class="qa-panel__inner">
+                      <p class="qa-answer">Wszystkie bieżące terminy warsztatów weekendowych, kręgów i zajęć pokazowych publikujemy w zakładkach Aktualności oraz Grafik.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Jak wyglądają zajęcia dla kobiet 16+ z niepełnosprawnościami?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
-          </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Program dostosowujemy indywidualnie do możliwości i potrzeb uczestniczek — skupiamy się na bezpiecznym ruchu i budowaniu sprawczości.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Czy prowadzicie zajęcia dla dzieci i młodzieży?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
-          </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Tak, mamy zajęcia grupowe dla dzieci i młodzieży nastawione na naturalny ruch, koordynację, rytm oraz dobrą zabawę bez rywalizacji.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Na czym polega konsultacja i terapia psychologiczna?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
-          </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                To indywidualne spotkania w spokojnym gabinecie — konsultacja pomaga nazwać potrzeby, a terapia daje stałą przestrzeń wsparcia.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Dla kogo przeznaczony jest trening słuchowy?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
-          </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Trening słuchowy wspiera koncentrację, regulację układu nerwowego i przetwarzanie bodźców — poprzedza go krótka rozmowa wstępna.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Co zrobić, jeśli nie mogę przyjść na zajęcia?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
-          </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Wystarczy zgłosić nieobecność z odpowiednim wyprzedzeniem przed startem zajęć, aby zwolnić miejsce dla innej osoby i przenieść wejście.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="qa-item" data-qa-item>
-          <button type="button" class="qa-trigger" aria-expanded="false">
-            <span class="qa-trigger__text">Jak mogę zapisać się i wybrać grupę?</span>
-            <span class="qa-icon" aria-hidden="true">
-              <img src="assets/images/ui/qa-plus.png" alt="" class="qa-icon__img qa-icon__img--plus" />
-              <img src="assets/images/ui/qa-minus.png" alt="" class="qa-icon__img qa-icon__img--minus" />
-            </span>
-          </button>
-          <div class="qa-panel">
-            <div class="qa-panel__inner">
-              <p class="qa-answer">
-                Możesz zarejestrować się przez stronę lub napisać do nas przez zakładkę Kontakt — chętnie podpowiemy grupę dopasowaną do Twoich potrzeb.
-              </p>
-            </div>
-          </div>
-        </div>
+        </section>
       </section>
     </div>
   </main>
@@ -524,7 +888,6 @@
             <li><a href="rejestracja.html" class="site-footer__link">Rejestracja</a></li>
             <li><a href="mailto:centrum.mamami@gmail.com" class="site-footer__link">centrum.mamami@gmail.com</a></li>
           </ul>
-          <p class="site-footer__meta" style="margin-top: 12px;">Poniedziałek – Piątek<br />9:00 – 20:00</p>
         </div>
       </div>
 
@@ -540,6 +903,6 @@
   </footer>
 
   <script src="js/app.js"></script>
-  <script src="js/qa.js"></script>
+  <script src="js/qa.js?v=2"></script>
 </body>
 </html>

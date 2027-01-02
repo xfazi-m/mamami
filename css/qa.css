@@ -42,7 +42,7 @@
 .qa-header {
   text-align: center;
   max-width: 560px;
-  margin: 0 auto 42px;
+  margin: 0 auto 36px;
 }
 
 .qa-header__title {
@@ -61,17 +61,92 @@
   margin: 0;
 }
 
-/* Minimalistyczna siatka 2-kolumnowa idealnie wewnątrz ramki */
-.qa-grid {
+/* Kategorie Q&A rozwijające listę pytań */
+.qa-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qa-cat {
+  border-bottom: 1px solid rgba(34, 33, 30, 0.1);
+}
+
+.qa-cat:last-child {
+  border-bottom: none;
+}
+
+.qa-cat__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 6px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: color 0.22s ease;
+}
+
+.qa-cat__trigger:hover,
+.qa-cat.is-open .qa-cat__trigger {
+  color: var(--accent-primary-hover);
+}
+
+.qa-cat__title {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: inherit;
+}
+
+.qa-cat__chevron {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: transform 0.36s var(--ease-out-expo), color 0.22s ease;
+}
+
+.qa-cat.is-open .qa-cat__chevron {
+  transform: rotate(180deg);
+  color: var(--accent-primary-hover);
+}
+
+.qa-cat__panel {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 44px;
-  row-gap: 2px;
-  align-items: start;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.44s var(--ease-out-expo);
+}
+
+.qa-cat.is-open .qa-cat__panel {
+  grid-template-rows: 1fr;
+}
+
+.qa-cat__inner {
+  overflow: hidden;
+}
+
+/* Lista pytań wewnątrz rozwiniętej kategorii */
+.qa-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 6px 18px 18px;
 }
 
 .qa-item {
-  border-bottom: 1px solid rgba(34, 33, 30, 0.08);
+  border-top: 1px solid rgba(34, 33, 30, 0.07);
+}
+
+.qa-item:first-child {
+  border-top: none;
 }
 
 .qa-trigger {
@@ -199,12 +274,29 @@
     padding: 108px 50px 120px;
   }
 
-  .qa-grid {
-    grid-template-columns: 1fr;
-    column-gap: 0;
+  .qa-header {
+    margin-bottom: 24px;
+  }
+
+  .qa-cat__trigger {
+    padding: 16px 2px;
+    gap: 12px;
+  }
+
+  .qa-cat__title {
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .qa-list {
+    padding: 0 2px 12px 8px;
   }
 
   .qa-trigger {
-    padding: 16px 2px;
+    padding: 14px 2px;
+  }
+
+  .qa-trigger__text {
+    font-size: 14px;
   }
 }

@@ -231,6 +231,10 @@ body {
   color: var(--text-secondary);
 }
 
+.hero-mobile-br {
+  display: none;
+}
+
 .hero-gallery__cta {
   display: flex;
   justify-content: center;
@@ -286,11 +290,14 @@ body {
   .hero-gallery__subbrand {
     font-size: clamp(18px, 4.9vw, 25px);
   }
+  .hero-mobile-br {
+    display: inline;
+  }
   .hero-gallery__lead {
-    font-size: 14.5px;
-    line-height: 1.58;
-    max-width: 280px;
-    margin: 0 auto 24px;
+    font-size: clamp(12.5px, 3.6vw, 14.5px);
+    line-height: 1.52;
+    max-width: 300px;
+    margin: 0 auto 22px;
   }
   .hero-gallery__cta {
     flex-direction: column;

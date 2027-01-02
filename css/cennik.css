@@ -449,6 +449,12 @@
     line-height: 1.25;
   }
 
+  .pricing-nowrap-mobile {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: clamp(11px, 3.2vw, 13.5px);
+  }
+
   .pricing-group__sub {
     font-size: 11px;
   }

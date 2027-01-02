@@ -224,10 +224,10 @@ body {
 }
 
 .hero-gallery__lead {
-  max-width: 650px;
+  max-width: 820px;
   margin: 0 auto 36px;
-  font-size: 17px;
-  line-height: 1.66;
+  font-size: 16.5px;
+  line-height: 1.75;
   color: var(--text-secondary);
 }
 

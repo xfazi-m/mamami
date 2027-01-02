@@ -208,7 +208,12 @@
 .pricing-groups {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 30px;
+}
+
+.pricing-group:not(:last-child) {
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(34, 33, 30, 0.08);
 }
 
 .pricing-group__head {

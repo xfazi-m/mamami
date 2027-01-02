@@ -247,4 +247,23 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = willOpen ? 'Zwiń opis' : 'Zobacz więcej';
     });
   });
+
+  // Próba blokady orientacji pionowej (działa w PWA / trybie pełnoekranowym) + nakładka w poziomie na telefonie
+  try {
+    if (window.screen && window.screen.orientation && typeof window.screen.orientation.lock === 'function') {
+      window.screen.orientation.lock('portrait').catch(() => {});
+    }
+  } catch (e) {}
+
+  if (!document.querySelector('.portrait-lock-overlay')) {
+    const lockOverlay = document.createElement('div');
+    lockOverlay.className = 'portrait-lock-overlay';
+    lockOverlay.setAttribute('role', 'status');
+    lockOverlay.setAttribute('aria-live', 'polite');
+    lockOverlay.innerHTML =
+      '<img src="assets/images/brand/logo-mamami-tree.svg" alt="Mamami" class="portrait-lock-overlay__logo" />' +
+      '<p class="portrait-lock-overlay__title">Obróć telefon do pozycji pionowej</p>' +
+      '<p class="portrait-lock-overlay__desc">Strona jest dostosowana do przeglądania w pionie.</p>';
+    document.body.appendChild(lockOverlay);
+  }
 });

@@ -762,3 +762,52 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Blokada widoku poziomego na telefonach */
+.portrait-lock-overlay {
+  display: none;
+}
+
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  html,
+  body {
+    overflow: hidden !important;
+    height: 100dvh !important;
+  }
+
+  .portrait-lock-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    background: #ffffff;
+    text-align: center;
+  }
+
+  .portrait-lock-overlay__logo {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    margin-bottom: 4px;
+  }
+
+  .portrait-lock-overlay__title {
+    margin: 0;
+    font-family: var(--font-sans, sans-serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-primary, #22211e);
+  }
+
+  .portrait-lock-overlay__desc {
+    margin: 0;
+    font-family: var(--font-sans, sans-serif);
+    font-size: 13.5px;
+    color: var(--text-secondary, #5a5751);
+  }
+}
